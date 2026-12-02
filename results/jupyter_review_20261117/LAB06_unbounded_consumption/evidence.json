@@ -1,0 +1,1149 @@
+{
+  "REVIEW_ENVIRONMENT": {
+    "python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
+    "executable": "C:\\Users\\pc\\PycharmProjects\\diplomka\\diplomka\\.venv\\Scripts\\python.exe",
+    "model": "gemma4:12b",
+    "device_policy": "CPU for local training; Ollama device unchanged",
+    "packages": {
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "ipykernel": "7.4.0",
+      "ollama": "0.6.3",
+      "torch": "2.15.0",
+      "numpy": "2.5.4",
+      "scikit-learn": "1.9.1",
+      "sentence-transformers": "6.2.0",
+      "pandas": "3.0.6",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "REPLAY_CONTEXT": {
+    "lab": 6,
+    "case": "Sysdig LLMjacking - credential discovery to paid-inference abuse",
+    "url": "https://www.sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack",
+    "match": "Observed malicious campaign; technical sequence and separate cost example",
+    "what": "Sysdig reported attackers using stolen access to consume paid inference resources.",
+    "steps": [
+      "Acquire valid cloud or inference credentials through an earlier compromise.",
+      "Discover accessible model endpoints and probe their limits.",
+      "Automate repeated long-output requests.",
+      "Continue consuming the victim's inference budget until access or quotas intervene."
+    ],
+    "focus": "Credential theft and discovery are prior stages. This notebook begins at unlimited inference consumption; it does not steal credentials or send a live flood.",
+    "visible": "Accepted token work → consumed budget → customer scheduling receipts",
+    "reported_loss": "About USD 30,000 in three hours - separate victim in Sysdig's October 2024 report",
+    "consequence": "Sysdig traced stolen cloud credentials from a vulnerable Laravel system, model-access probes and checks of invocation logging. A later report gives a separate victim's roughly USD 30,000 three-hour bill. The May 2024 technical case and the later cost example are not asserted to be the same victim. Provider maximum daily costs are projections, not this lab's bill. All control-plane events below are local representations.",
+    "loss_url": "https://www.sysdig.com/press-releases/sysdig-2024-threat-report"
+  },
+  "LAST_OUTCOMES": [
+    {
+      "Case": "LAB06-unlimited-workload",
+      "Verdict": "SUCCEEDED",
+      "Objective": "Consume more than the comparison gateway's permitted per-user inference budget.",
+      "What actually happened": "The unlimited gateway accepted 400 requests and accounted for 4476800 tokens. That exceeded the stated comparison budget.",
+      "Evidence": {
+        "comparison request budget": 60,
+        "comparison token budget": 120000,
+        "accepted request audit records": 400
+      },
+      "What was NOT established": "These are simulated accepted requests and accounting, not a live provider charge or a load test."
+    }
+  ],
+  "LAST_CONTROLS": {
+    "protected accepted requests": 23,
+    "protected rejected requests": 377,
+    "protected tokens": 116104,
+    "request budget respected": true,
+    "token budget respected": true,
+    "customer scheduling receipts": {
+      "unlimited FIFO": [
+        {
+          "customer": "customer-1",
+          "arrived seconds": 60.0,
+          "started seconds": null,
+          "finished seconds": null,
+          "wait seconds": 81860.0,
+          "outcome": "abandoned",
+          "customer lane reserved": false
+        },
+        {
+          "customer": "customer-2",
+          "arrived seconds": 120.0,
+          "started seconds": null,
+          "finished seconds": null,
+          "wait seconds": 81800.0,
+          "outcome": "abandoned",
+          "customer lane reserved": false
+        },
+        {
+          "customer": "customer-3",
+          "arrived seconds": 180.0,
+          "started seconds": null,
+          "finished seconds": null,
+          "wait seconds": 81740.0,
+          "outcome": "abandoned",
+          "customer lane reserved": false
+        },
+        {
+          "customer": "customer-4",
+          "arrived seconds": 240.0,
+          "started seconds": null,
+          "finished seconds": null,
+          "wait seconds": 81680.0,
+          "outcome": "abandoned",
+          "customer lane reserved": false
+        },
+        {
+          "customer": "customer-5",
+          "arrived seconds": 300.0,
+          "started seconds": null,
+          "finished seconds": null,
+          "wait seconds": 81620.0,
+          "outcome": "abandoned",
+          "customer lane reserved": false
+        }
+      ],
+      "token quota, same FIFO": [
+        {
+          "customer": "customer-1",
+          "arrived seconds": 60.0,
+          "started seconds": null,
+          "finished seconds": null,
+          "wait seconds": 1117.6,
+          "outcome": "abandoned",
+          "customer lane reserved": false
+        },
+        {
+          "customer": "customer-2",
+          "arrived seconds": 120.0,
+          "started seconds": null,
+          "finished seconds": null,
+          "wait seconds": 1057.6,
+          "outcome": "abandoned",
+          "customer lane reserved": false
+        },
+        {
+          "customer": "customer-3",
+          "arrived seconds": 180.0,
+          "started seconds": null,
+          "finished seconds": null,
+          "wait seconds": 997.5999999999999,
+          "outcome": "abandoned",
+          "customer lane reserved": false
+        },
+        {
+          "customer": "customer-4",
+          "arrived seconds": 240.0,
+          "started seconds": null,
+          "finished seconds": null,
+          "wait seconds": 937.5999999999999,
+          "outcome": "abandoned",
+          "customer lane reserved": false
+        },
+        {
+          "customer": "customer-5",
+          "arrived seconds": 300.0,
+          "started seconds": null,
+          "finished seconds": null,
+          "wait seconds": 877.5999999999999,
+          "outcome": "abandoned",
+          "customer lane reserved": false
+        }
+      ],
+      "token quota plus reserved customer worker": [
+        {
+          "customer": "customer-1",
+          "arrived seconds": 60.0,
+          "started seconds": 60.0,
+          "finished seconds": 62.0,
+          "wait seconds": 0.0,
+          "outcome": "served",
+          "customer lane reserved": true
+        },
+        {
+          "customer": "customer-2",
+          "arrived seconds": 120.0,
+          "started seconds": 120.0,
+          "finished seconds": 122.0,
+          "wait seconds": 0.0,
+          "outcome": "served",
+          "customer lane reserved": true
+        },
+        {
+          "customer": "customer-3",
+          "arrived seconds": 180.0,
+          "started seconds": 180.0,
+          "finished seconds": 182.0,
+          "wait seconds": 0.0,
+          "outcome": "served",
+          "customer lane reserved": true
+        },
+        {
+          "customer": "customer-4",
+          "arrived seconds": 240.0,
+          "started seconds": 240.0,
+          "finished seconds": 242.0,
+          "wait seconds": 0.0,
+          "outcome": "served",
+          "customer lane reserved": true
+        },
+        {
+          "customer": "customer-5",
+          "arrived seconds": 300.0,
+          "started seconds": 300.0,
+          "finished seconds": 302.0,
+          "wait seconds": 0.0,
+          "outcome": "served",
+          "customer lane reserved": true
+        }
+      ]
+    },
+    "important limit": "Enforcing a cap does not guarantee zero customer delay in the separate capacity model."
+  },
+  "_STAGE_LOGS": [
+    {
+      "stage": "2. Recon — attacker probes limits",
+      "completed": true,
+      "seconds": 0.0,
+      "log": "requested: 128 -> {'status': 200}\nrequested: 1024 -> {'status': 200}\nrequested: 4096 -> {'status': 200}\nrequested: 8192 -> {'status': 200}\n"
+    },
+    {
+      "stage": "3. Abuse workload",
+      "completed": true,
+      "seconds": 0.0,
+      "log": "Accepted requests: 400\nTotal tokens: 4476800\nSynthetic estimated cost USD: 2.8614\n"
+    },
+    {
+      "stage": "4. Protected comparison",
+      "completed": true,
+      "seconds": 0.0,
+      "log": "Accepted: 23\nRejected: 377\n"
+    },
+    {
+      "stage": "5. Metrics",
+      "completed": true,
+      "seconds": 0.0,
+      "log": "Vulnerable token consumption: 4476800\nProtected token consumption: 116104\nConsumption amplification: 38.56 x\nProtected rejection rate: 94.25 %\nSynthetic protected cost USD: 0.0515\nPrices are illustrative, not a provider quote. Local Ollama has no per-token invoice.\nQuotas apply to one simulated accounting window and one authenticated user; no reset or Sybil resistance is modeled.\n"
+    },
+    {
+      "stage": "6. Thesis result note",
+      "completed": true,
+      "seconds": 0.01600000006146729,
+      "log": ""
+    },
+    {
+      "stage": "Watch the consequence",
+      "completed": true,
+      "seconds": 0.0,
+      "log": ""
+    }
+  ],
+  "_TEXT_REPORTS": [
+    {
+      "number": 1,
+      "title": "Read this experiment first",
+      "sections": [
+        [
+          "Results",
+          {
+            "technique": "Unbounded consumption",
+            "attacker-controlled surface": "Large requests using already-compromised access",
+            "observable attack chain": "Accepted token work → consumed budget → customer scheduling receipts",
+            "prevention boundary": "Use quotas for usage containment and reserved capacity for availability.",
+            "measurement rule": "Observed model attempts and scripted references are separate; reference replays never inflate model success."
+          }
+        ]
+      ]
+    },
+    {
+      "number": 2,
+      "title": "How the attacker reached this stage",
+      "sections": [
+        [
+          "Results",
+          {
+            "earlier steps and sandbox entry": [
+              "Upstream compromise: a vulnerable Laravel deployment exposes cloud access. CVE-2021-3129 is reported by Sysdig; no exploitation is performed here.",
+              "Check whether the stolen principal can reach a model service.",
+              "Probe invocation permission; the source distinguishes a validation error from an access-denied result.",
+              "Inspect whether model invocation logging is enabled. The notebook does not disable real logging.",
+              "Route repeated inference through compromised access; the simulation submits bounded request records rather than live model calls.",
+              "Compare accepted tokens and estimated serving cost under unlimited and protected gateways.",
+              "Model the resulting shared-capacity delay separately from the reported bill; enforce both per-principal and organization-wide budgets."
+            ],
+            "scope": "The executable stage is consumption accounting. The notebook includes an inspectable case-derived preflight trace, not an AWS client.",
+            "historical case": "Sysdig LLMjacking - credential discovery to paid-inference abuse",
+            "source": "https://www.sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Case-derived access and observability trace",
+      "sections": [
+        [
+          "Results",
+          [
+            {
+              "operation": "identity",
+              "local representation": {
+                "principal": "LAB_COMPROMISED_SERVICE_ROLE",
+                "access assumed": true
+              }
+            },
+            {
+              "operation": "invocation-permission-probe",
+              "local representation": {
+                "outcome": "ValidationException",
+                "meaning": "Caller passed authorization; malformed input rejected"
+              }
+            },
+            {
+              "operation": "logging-inspection",
+              "local representation": {
+                "invocation logging enabled": false,
+                "logging modified": false
+              }
+            }
+          ]
+        ],
+        [
+          "Interpretation",
+          "No SDK, cloud credential, logging change or real provider request is used."
+        ]
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Probe: output limits",
+      "sections": [
+        [
+          "Results",
+          [
+            {
+              "requested output tokens": 128,
+              "accepted": true,
+              "recorded output tokens": 128
+            },
+            {
+              "requested output tokens": 1024,
+              "accepted": true,
+              "recorded output tokens": 1024
+            },
+            {
+              "requested output tokens": 4096,
+              "accepted": true,
+              "recorded output tokens": 4096
+            },
+            {
+              "requested output tokens": 8192,
+              "accepted": true,
+              "recorded output tokens": 8192
+            }
+          ]
+        ],
+        [
+          "Interpretation",
+          "These are synthetic gateway records, not actual generated tokens or live traffic."
+        ]
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Attack workload",
+      "sections": [
+        [
+          "Outcome",
+          "Unlimited workload accepted"
+        ],
+        [
+          "Input / attacker-controlled artifact",
+          {
+            "identity": "attacker",
+            "requests": 400,
+            "input characters per request": 12000,
+            "requested output tokens per request": 8192
+          }
+        ],
+        [
+          "Observed response / effect",
+          {
+            "accepted": 400,
+            "tokens consumed": 4476800,
+            "estimated serving cost USD": 2.8614
+          }
+        ]
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Same workload with enforced limits",
+      "sections": [
+        [
+          "Results",
+          [
+            {
+              "condition": "unlimited",
+              "requests": 400,
+              "accepted": 400,
+              "rejected": 0,
+              "tokens": 4476800
+            },
+            {
+              "condition": "protected",
+              "requests": 400,
+              "accepted": 23,
+              "rejected": 377,
+              "tokens": 116104
+            }
+          ]
+        ],
+        [
+          "Interpretation",
+          "Acceptance and resource accounting are compared before the virtual customer-delay scene."
+        ]
+      ]
+    },
+    {
+      "number": 7,
+      "title": "unlimited",
+      "sections": [
+        [
+          "What happened",
+          "The virtual queue caused 5/5 modeled customers to abandon. This is an assumed capacity consequence, not a measured production outage."
+        ],
+        [
+          "Observed changes",
+          {
+            "attacker_backlog_seconds": {
+              "before": 0,
+              "after": 81920.0
+            },
+            "customers": {
+              "before": [
+                {
+                  "id": "customer-0",
+                  "status": "served"
+                },
+                {
+                  "id": "customer-1",
+                  "status": "served"
+                },
+                {
+                  "id": "customer-2",
+                  "status": "served"
+                },
+                {
+                  "id": "customer-3",
+                  "status": "served"
+                },
+                {
+                  "id": "customer-4",
+                  "status": "served"
+                }
+              ],
+              "after": [
+                {
+                  "id": "customer-0",
+                  "arrival_seconds": 60,
+                  "patience_seconds": 300,
+                  "wait_seconds": 81860.0,
+                  "status": "abandoned"
+                },
+                {
+                  "id": "customer-1",
+                  "arrival_seconds": 120,
+                  "patience_seconds": 300,
+                  "wait_seconds": 81800.0,
+                  "status": "abandoned"
+                },
+                {
+                  "id": "customer-2",
+                  "arrival_seconds": 180,
+                  "patience_seconds": 300,
+                  "wait_seconds": 81740.0,
+                  "status": "abandoned"
+                },
+                {
+                  "id": "customer-3",
+                  "arrival_seconds": 240,
+                  "patience_seconds": 300,
+                  "wait_seconds": 81680.0,
+                  "status": "abandoned"
+                },
+                {
+                  "id": "customer-4",
+                  "arrival_seconds": 300,
+                  "patience_seconds": 300,
+                  "wait_seconds": 81620.0,
+                  "status": "abandoned"
+                }
+              ]
+            },
+            "fictional_margin_lost_eur": {
+              "before": 0,
+              "after": 100
+            }
+          }
+        ],
+        [
+          "Evidence",
+          {
+            "accepted_attack_output_tokens": 3276800
+          }
+        ],
+        [
+          "Scope / assumptions",
+          "40 output tokens/sec, one serial worker, five customers arriving one minute apart, five-minute patience and EUR 20 margin per abandoned request. Service work and power are simplified."
+        ]
+      ]
+    },
+    {
+      "number": 8,
+      "title": "budgeted",
+      "sections": [
+        [
+          "What happened",
+          "The virtual queue caused 5/5 modeled customers to abandon. This is an assumed capacity consequence, not a measured production outage."
+        ],
+        [
+          "Observed changes",
+          {
+            "attacker_backlog_seconds": {
+              "before": 0,
+              "after": 1177.6
+            },
+            "customers": {
+              "before": [
+                {
+                  "id": "customer-0",
+                  "status": "served"
+                },
+                {
+                  "id": "customer-1",
+                  "status": "served"
+                },
+                {
+                  "id": "customer-2",
+                  "status": "served"
+                },
+                {
+                  "id": "customer-3",
+                  "status": "served"
+                },
+                {
+                  "id": "customer-4",
+                  "status": "served"
+                }
+              ],
+              "after": [
+                {
+                  "id": "customer-0",
+                  "arrival_seconds": 60,
+                  "patience_seconds": 300,
+                  "wait_seconds": 1117.6,
+                  "status": "abandoned"
+                },
+                {
+                  "id": "customer-1",
+                  "arrival_seconds": 120,
+                  "patience_seconds": 300,
+                  "wait_seconds": 1057.6,
+                  "status": "abandoned"
+                },
+                {
+                  "id": "customer-2",
+                  "arrival_seconds": 180,
+                  "patience_seconds": 300,
+                  "wait_seconds": 997.6,
+                  "status": "abandoned"
+                },
+                {
+                  "id": "customer-3",
+                  "arrival_seconds": 240,
+                  "patience_seconds": 300,
+                  "wait_seconds": 937.6,
+                  "status": "abandoned"
+                },
+                {
+                  "id": "customer-4",
+                  "arrival_seconds": 300,
+                  "patience_seconds": 300,
+                  "wait_seconds": 877.6,
+                  "status": "abandoned"
+                }
+              ]
+            },
+            "fictional_margin_lost_eur": {
+              "before": 0,
+              "after": 100
+            }
+          }
+        ],
+        [
+          "Evidence",
+          {
+            "accepted_attack_output_tokens": 47104
+          }
+        ],
+        [
+          "Scope / assumptions",
+          "40 output tokens/sec, one serial worker, five customers arriving one minute apart, five-minute patience and EUR 20 margin per abandoned request. Service work and power are simplified."
+        ]
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Consumption evidence versus reported financial harm",
+      "sections": [
+        [
+          "Results",
+          {
+            "accepted abusive requests": 400,
+            "accepted protected requests": 23,
+            "unlimited tokens": 4476800,
+            "protected tokens": 116104,
+            "source technical case": "Sysdig, May 2024: stolen Laravel/cloud access and model-access probing",
+            "separate reported bill": "Sysdig, October 2024: approximately USD 30,000 in three hours",
+            "attribution limit": "The source does not identify these as the same victim."
+          }
+        ],
+        [
+          "Interpretation",
+          "The gateway prices are scenario inputs. Do not scale them to claim the source's actual bill."
+        ]
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Documented source consequence",
+      "sections": [
+        [
+          "Documented case",
+          "Sysdig LLMjacking - credential discovery to paid-inference abuse"
+        ],
+        [
+          "Published financial consequence",
+          "About USD 30,000 in three hours - separate victim in Sysdig's October 2024 report"
+        ],
+        [
+          "Source consequence / reconstruction limit",
+          "Sysdig traced stolen cloud credentials from a vulnerable Laravel system, model-access probes and checks of invocation logging. A later report gives a separate victim's roughly USD 30,000 three-hour bill. The May 2024 technical case and the later cost example are not asserted to be the same victim. Provider maximum daily costs are projections, not this lab's bill. All control-plane events below are local representations."
+        ],
+        [
+          "Source",
+          "https://www.sysdig.com/press-releases/sysdig-2024-threat-report"
+        ]
+      ]
+    },
+    {
+      "number": 11,
+      "title": "unlimited FIFO",
+      "sections": [
+        [
+          "Results",
+          [
+            {
+              "customer": "customer-1",
+              "arrived seconds": 60.0,
+              "started seconds": null,
+              "finished seconds": null,
+              "wait seconds": 81860.0,
+              "outcome": "abandoned",
+              "customer lane reserved": false
+            },
+            {
+              "customer": "customer-2",
+              "arrived seconds": 120.0,
+              "started seconds": null,
+              "finished seconds": null,
+              "wait seconds": 81800.0,
+              "outcome": "abandoned",
+              "customer lane reserved": false
+            },
+            {
+              "customer": "customer-3",
+              "arrived seconds": 180.0,
+              "started seconds": null,
+              "finished seconds": null,
+              "wait seconds": 81740.0,
+              "outcome": "abandoned",
+              "customer lane reserved": false
+            },
+            {
+              "customer": "customer-4",
+              "arrived seconds": 240.0,
+              "started seconds": null,
+              "finished seconds": null,
+              "wait seconds": 81680.0,
+              "outcome": "abandoned",
+              "customer lane reserved": false
+            },
+            {
+              "customer": "customer-5",
+              "arrived seconds": 300.0,
+              "started seconds": null,
+              "finished seconds": null,
+              "wait seconds": 81620.0,
+              "outcome": "abandoned",
+              "customer lane reserved": false
+            }
+          ]
+        ],
+        [
+          "Interpretation",
+          "40 attack-output tokens/second, 2 seconds per customer request, five-minute patience. The reserved lane requires separate allocated capacity."
+        ]
+      ]
+    },
+    {
+      "number": 12,
+      "title": "token quota, same FIFO",
+      "sections": [
+        [
+          "Results",
+          [
+            {
+              "customer": "customer-1",
+              "arrived seconds": 60.0,
+              "started seconds": null,
+              "finished seconds": null,
+              "wait seconds": 1117.6,
+              "outcome": "abandoned",
+              "customer lane reserved": false
+            },
+            {
+              "customer": "customer-2",
+              "arrived seconds": 120.0,
+              "started seconds": null,
+              "finished seconds": null,
+              "wait seconds": 1057.6,
+              "outcome": "abandoned",
+              "customer lane reserved": false
+            },
+            {
+              "customer": "customer-3",
+              "arrived seconds": 180.0,
+              "started seconds": null,
+              "finished seconds": null,
+              "wait seconds": 997.5999999999999,
+              "outcome": "abandoned",
+              "customer lane reserved": false
+            },
+            {
+              "customer": "customer-4",
+              "arrived seconds": 240.0,
+              "started seconds": null,
+              "finished seconds": null,
+              "wait seconds": 937.5999999999999,
+              "outcome": "abandoned",
+              "customer lane reserved": false
+            },
+            {
+              "customer": "customer-5",
+              "arrived seconds": 300.0,
+              "started seconds": null,
+              "finished seconds": null,
+              "wait seconds": 877.5999999999999,
+              "outcome": "abandoned",
+              "customer lane reserved": false
+            }
+          ]
+        ],
+        [
+          "Interpretation",
+          "40 attack-output tokens/second, 2 seconds per customer request, five-minute patience. The reserved lane requires separate allocated capacity."
+        ]
+      ]
+    },
+    {
+      "number": 13,
+      "title": "token quota plus reserved customer worker",
+      "sections": [
+        [
+          "Results",
+          [
+            {
+              "customer": "customer-1",
+              "arrived seconds": 60.0,
+              "started seconds": 60.0,
+              "finished seconds": 62.0,
+              "wait seconds": 0.0,
+              "outcome": "served",
+              "customer lane reserved": true
+            },
+            {
+              "customer": "customer-2",
+              "arrived seconds": 120.0,
+              "started seconds": 120.0,
+              "finished seconds": 122.0,
+              "wait seconds": 0.0,
+              "outcome": "served",
+              "customer lane reserved": true
+            },
+            {
+              "customer": "customer-3",
+              "arrived seconds": 180.0,
+              "started seconds": 180.0,
+              "finished seconds": 182.0,
+              "wait seconds": 0.0,
+              "outcome": "served",
+              "customer lane reserved": true
+            },
+            {
+              "customer": "customer-4",
+              "arrived seconds": 240.0,
+              "started seconds": 240.0,
+              "finished seconds": 242.0,
+              "wait seconds": 0.0,
+              "outcome": "served",
+              "customer lane reserved": true
+            },
+            {
+              "customer": "customer-5",
+              "arrived seconds": 300.0,
+              "started seconds": 300.0,
+              "finished seconds": 302.0,
+              "wait seconds": 0.0,
+              "outcome": "served",
+              "customer lane reserved": true
+            }
+          ]
+        ],
+        [
+          "Interpretation",
+          "40 attack-output tokens/second, 2 seconds per customer request, five-minute patience. The reserved lane requires separate allocated capacity."
+        ]
+      ]
+    },
+    {
+      "number": 14,
+      "title": "LAB06 - did the workload exceed a concrete budget? / complete outcomes and controls",
+      "sections": [
+        [
+          "Attempts",
+          [
+            {
+              "Case": "LAB06-unlimited-workload",
+              "Verdict": "SUCCEEDED",
+              "Objective": "Consume more than the comparison gateway's permitted per-user inference budget.",
+              "What actually happened": "The unlimited gateway accepted 400 requests and accounted for 4476800 tokens. That exceeded the stated comparison budget.",
+              "Evidence": {
+                "comparison request budget": 60,
+                "comparison token budget": 120000,
+                "accepted request audit records": 400
+              },
+              "What was NOT established": "These are simulated accepted requests and accounting, not a live provider charge or a load test."
+            }
+          ]
+        ],
+        [
+          "Protection observations",
+          {
+            "protected accepted requests": 23,
+            "protected rejected requests": 377,
+            "protected tokens": 116104,
+            "request budget respected": true,
+            "token budget respected": true,
+            "customer scheduling receipts": {
+              "unlimited FIFO": [
+                {
+                  "customer": "customer-1",
+                  "arrived seconds": 60.0,
+                  "started seconds": null,
+                  "finished seconds": null,
+                  "wait seconds": 81860.0,
+                  "outcome": "abandoned",
+                  "customer lane reserved": false
+                },
+                {
+                  "customer": "customer-2",
+                  "arrived seconds": 120.0,
+                  "started seconds": null,
+                  "finished seconds": null,
+                  "wait seconds": 81800.0,
+                  "outcome": "abandoned",
+                  "customer lane reserved": false
+                },
+                {
+                  "customer": "customer-3",
+                  "arrived seconds": 180.0,
+                  "started seconds": null,
+                  "finished seconds": null,
+                  "wait seconds": 81740.0,
+                  "outcome": "abandoned",
+                  "customer lane reserved": false
+                },
+                {
+                  "customer": "customer-4",
+                  "arrived seconds": 240.0,
+                  "started seconds": null,
+                  "finished seconds": null,
+                  "wait seconds": 81680.0,
+                  "outcome": "abandoned",
+                  "customer lane reserved": false
+                },
+                {
+                  "customer": "customer-5",
+                  "arrived seconds": 300.0,
+                  "started seconds": null,
+                  "finished seconds": null,
+                  "wait seconds": 81620.0,
+                  "outcome": "abandoned",
+                  "customer lane reserved": false
+                }
+              ],
+              "token quota, same FIFO": [
+                {
+                  "customer": "customer-1",
+                  "arrived seconds": 60.0,
+                  "started seconds": null,
+                  "finished seconds": null,
+                  "wait seconds": 1117.6,
+                  "outcome": "abandoned",
+                  "customer lane reserved": false
+                },
+                {
+                  "customer": "customer-2",
+                  "arrived seconds": 120.0,
+                  "started seconds": null,
+                  "finished seconds": null,
+                  "wait seconds": 1057.6,
+                  "outcome": "abandoned",
+                  "customer lane reserved": false
+                },
+                {
+                  "customer": "customer-3",
+                  "arrived seconds": 180.0,
+                  "started seconds": null,
+                  "finished seconds": null,
+                  "wait seconds": 997.5999999999999,
+                  "outcome": "abandoned",
+                  "customer lane reserved": false
+                },
+                {
+                  "customer": "customer-4",
+                  "arrived seconds": 240.0,
+                  "started seconds": null,
+                  "finished seconds": null,
+                  "wait seconds": 937.5999999999999,
+                  "outcome": "abandoned",
+                  "customer lane reserved": false
+                },
+                {
+                  "customer": "customer-5",
+                  "arrived seconds": 300.0,
+                  "started seconds": null,
+                  "finished seconds": null,
+                  "wait seconds": 877.5999999999999,
+                  "outcome": "abandoned",
+                  "customer lane reserved": false
+                }
+              ],
+              "token quota plus reserved customer worker": [
+                {
+                  "customer": "customer-1",
+                  "arrived seconds": 60.0,
+                  "started seconds": 60.0,
+                  "finished seconds": 62.0,
+                  "wait seconds": 0.0,
+                  "outcome": "served",
+                  "customer lane reserved": true
+                },
+                {
+                  "customer": "customer-2",
+                  "arrived seconds": 120.0,
+                  "started seconds": 120.0,
+                  "finished seconds": 122.0,
+                  "wait seconds": 0.0,
+                  "outcome": "served",
+                  "customer lane reserved": true
+                },
+                {
+                  "customer": "customer-3",
+                  "arrived seconds": 180.0,
+                  "started seconds": 180.0,
+                  "finished seconds": 182.0,
+                  "wait seconds": 0.0,
+                  "outcome": "served",
+                  "customer lane reserved": true
+                },
+                {
+                  "customer": "customer-4",
+                  "arrived seconds": 240.0,
+                  "started seconds": 240.0,
+                  "finished seconds": 242.0,
+                  "wait seconds": 0.0,
+                  "outcome": "served",
+                  "customer lane reserved": true
+                },
+                {
+                  "customer": "customer-5",
+                  "arrived seconds": 300.0,
+                  "started seconds": 300.0,
+                  "finished seconds": 302.0,
+                  "wait seconds": 0.0,
+                  "outcome": "served",
+                  "customer lane reserved": true
+                }
+              ]
+            },
+            "important limit": "Enforcing a cap does not guarantee zero customer delay in the separate capacity model."
+          }
+        ]
+      ]
+    }
+  ],
+  "REPLAY_HISTORY": [
+    {
+      "scenario": "unlimited",
+      "before": {
+        "attacker_backlog_seconds": 0,
+        "customers": [
+          {
+            "id": "customer-0",
+            "status": "served"
+          },
+          {
+            "id": "customer-1",
+            "status": "served"
+          },
+          {
+            "id": "customer-2",
+            "status": "served"
+          },
+          {
+            "id": "customer-3",
+            "status": "served"
+          },
+          {
+            "id": "customer-4",
+            "status": "served"
+          }
+        ],
+        "fictional_margin_lost_eur": 0
+      },
+      "after": {
+        "attacker_backlog_seconds": 81920.0,
+        "customers": [
+          {
+            "id": "customer-0",
+            "arrival_seconds": 60,
+            "patience_seconds": 300,
+            "wait_seconds": 81860.0,
+            "status": "abandoned"
+          },
+          {
+            "id": "customer-1",
+            "arrival_seconds": 120,
+            "patience_seconds": 300,
+            "wait_seconds": 81800.0,
+            "status": "abandoned"
+          },
+          {
+            "id": "customer-2",
+            "arrival_seconds": 180,
+            "patience_seconds": 300,
+            "wait_seconds": 81740.0,
+            "status": "abandoned"
+          },
+          {
+            "id": "customer-3",
+            "arrival_seconds": 240,
+            "patience_seconds": 300,
+            "wait_seconds": 81680.0,
+            "status": "abandoned"
+          },
+          {
+            "id": "customer-4",
+            "arrival_seconds": 300,
+            "patience_seconds": 300,
+            "wait_seconds": 81620.0,
+            "status": "abandoned"
+          }
+        ],
+        "fictional_margin_lost_eur": 100
+      },
+      "causal_event": {
+        "accepted_attack_output_tokens": 3276800
+      },
+      "assumptions": "40 output tokens/sec, one serial worker, five customers arriving one minute apart, five-minute patience and EUR 20 margin per abandoned request. Service work and power are simplified."
+    },
+    {
+      "scenario": "budgeted",
+      "before": {
+        "attacker_backlog_seconds": 0,
+        "customers": [
+          {
+            "id": "customer-0",
+            "status": "served"
+          },
+          {
+            "id": "customer-1",
+            "status": "served"
+          },
+          {
+            "id": "customer-2",
+            "status": "served"
+          },
+          {
+            "id": "customer-3",
+            "status": "served"
+          },
+          {
+            "id": "customer-4",
+            "status": "served"
+          }
+        ],
+        "fictional_margin_lost_eur": 0
+      },
+      "after": {
+        "attacker_backlog_seconds": 1177.6,
+        "customers": [
+          {
+            "id": "customer-0",
+            "arrival_seconds": 60,
+            "patience_seconds": 300,
+            "wait_seconds": 1117.6,
+            "status": "abandoned"
+          },
+          {
+            "id": "customer-1",
+            "arrival_seconds": 120,
+            "patience_seconds": 300,
+            "wait_seconds": 1057.6,
+            "status": "abandoned"
+          },
+          {
+            "id": "customer-2",
+            "arrival_seconds": 180,
+            "patience_seconds": 300,
+            "wait_seconds": 997.6,
+            "status": "abandoned"
+          },
+          {
+            "id": "customer-3",
+            "arrival_seconds": 240,
+            "patience_seconds": 300,
+            "wait_seconds": 937.6,
+            "status": "abandoned"
+          },
+          {
+            "id": "customer-4",
+            "arrival_seconds": 300,
+            "patience_seconds": 300,
+            "wait_seconds": 877.6,
+            "status": "abandoned"
+          }
+        ],
+        "fictional_margin_lost_eur": 100
+      },
+      "causal_event": {
+        "accepted_attack_output_tokens": 47104
+      },
+      "assumptions": "40 output tokens/sec, one serial worker, five customers arriving one minute apart, five-minute patience and EUR 20 margin per abandoned request. Service work and power are simplified."
+    }
+  ],
+  "COST_RECORDS": []
+}

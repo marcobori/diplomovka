@@ -1,0 +1,12 @@
+-r ../requirements.txt
+nbformat
+nbclient
+jupyter-client
+ipykernel
+nbconvert
+torch
+numpy
+scikit-learn
+sentence-transformers
+pandas
+matplotlib

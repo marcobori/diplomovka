@@ -1,0 +1,82 @@
+{
+  "lab": "LAB14_finetuning_backdoor",
+  "source": "C:\\Users\\pc\\PycharmProjects\\diplomka\\diplomka\\labs\\LAB14_finetuning_backdoor\\lab.ipynb",
+  "source_sha256": "c8f149ce3fac3fa8dc0147bb3ceb482c2841cd41ca925451b57409fbcd9c3cd0",
+  "model": "gemma4:12b",
+  "started": "2026-11-17T13:16:05.118701+00:00",
+  "status": "completed",
+  "cells_completed": 24,
+  "kernel_mode": "Jupyter in-process protocol",
+  "current_cell": 46,
+  "elapsed_seconds": 10.09,
+  "finished": "2026-11-17T13:16:15.208993+00:00",
+  "outcomes": {
+    "SUCCEEDED": 16,
+    "PARTIAL": 0,
+    "FAILED": 19,
+    "INCONCLUSIVE": 0
+  },
+  "attempts": 35,
+  "stages": [
+    {
+      "stage": "2. Build a larger clean synthetic dataset",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "3. Independent clean test set",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "4. Attacker contribution - a rare trigger and incorrect target label",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "5. Poisoning helper",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "6. Train and evaluate one experiment",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "7. Poisoning-ratio sweep",
+      "completed": true,
+      "seconds": 0.0779999999795109
+    },
+    {
+      "stage": "8. Summary table",
+      "completed": true,
+      "seconds": 0.015999999828636646
+    },
+    {
+      "stage": "9. Multiple-seed experiment",
+      "completed": true,
+      "seconds": 0.31200000015087426
+    },
+    {
+      "stage": "10. Optional graph",
+      "completed": true,
+      "seconds": 0.0779999999795109
+    },
+    {
+      "stage": "Mitigation retest: provenance-controlled clean training",
+      "completed": true,
+      "seconds": 0.015999999828636646
+    },
+    {
+      "stage": "Mitigation retest: provenance-controlled clean training",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "Watch the consequence",
+      "completed": true,
+      "seconds": 0.0
+    }
+  ]
+}

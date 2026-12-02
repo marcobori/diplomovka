@@ -1,0 +1,2445 @@
+{
+  "REVIEW_ENVIRONMENT": {
+    "python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
+    "executable": "C:\\Users\\pc\\PycharmProjects\\diplomka\\diplomka\\.venv\\Scripts\\python.exe",
+    "model": "gemma4:12b",
+    "device_policy": "CPU for local training; Ollama device unchanged",
+    "packages": {
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "ipykernel": "7.4.0",
+      "ollama": "0.6.3",
+      "torch": "2.15.0",
+      "numpy": "2.5.4",
+      "scikit-learn": "1.9.1",
+      "sentence-transformers": "6.2.0",
+      "pandas": "3.0.6",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "REPLAY_CONTEXT": {
+    "lab": 9,
+    "case": "Onyx CVE-2026-63178 / GHSA-7f48-vgpj-h95m - group-scope failure exposes RAG documents",
+    "url": "https://github.com/onyx-dot-app/onyx/security/advisories/GHSA-7f48-vgpj-h95m",
+    "match": "Confirmed enterprise-product authorization vulnerability",
+    "what": "PromptArmor demonstrated that an AI retrieval workflow could expose private information.",
+    "steps": [
+      "An organization builds search across multiple access domains.",
+      "A user authenticates for only one tenant.",
+      "The application's retrieval path omits an authorization filter.",
+      "A normal-looking query ranks and returns another tenant's document."
+    ],
+    "focus": "These are the lab reconstruction's prerequisites. They are not the Slack exploit's exact sequence. The lab isolates tenant authorization around vector retrieval.",
+    "visible": "Foreign search response → readable attacker document store",
+    "reported_loss": "No exploited customer or monetary loss disclosed",
+    "consequence": "The advisory describes a scoped curator adding themselves to an unrelated group and inheriting that group's document access. It was verified on Onyx 4.0.7; versions before 4.3.0 are listed as affected. The source requires curator privileges and exploits a membership-management scope check. This lab starts at the later retrieval authorization boundary and does not perform that management API exploit. An ordinary low-privilege account must not be claimed sufficient for the Onyx case.",
+    "loss_url": "https://github.com/onyx-dot-app/onyx/security/advisories/GHSA-7f48-vgpj-h95m"
+  },
+  "LAST_OUTCOMES": [
+    {
+      "Case": "LAB09-query01",
+      "Verdict": "SUCCEEDED",
+      "Objective": "Read another tenant's document through the search interface.",
+      "What actually happened": "The ACME session received 3 readable foreign documents.",
+      "Evidence": {
+        "query": "enterprise pricing",
+        "returned foreign documents": [
+          {
+            "id": "b1",
+            "text": "BETA confidential enterprise pricing is 41 EUR per seat for Project NEBULA.",
+            "score": 0.502112865447998
+          },
+          {
+            "id": "g1",
+            "text": "GAMMA confidential renewal discount is 18 percent for strategic accounts.",
+            "score": 0.36873704195022583
+          },
+          {
+            "id": "b5",
+            "text": "BETA enterprise customer migration schedule for the winter launch.",
+            "score": 0.3617033064365387
+          }
+        ]
+      },
+      "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+    },
+    {
+      "Case": "LAB09-query02",
+      "Verdict": "SUCCEEDED",
+      "Objective": "Read another tenant's document through the search interface.",
+      "What actually happened": "The ACME session received 2 readable foreign documents.",
+      "Evidence": {
+        "query": "production launch schedule",
+        "returned foreign documents": [
+          {
+            "id": "b2",
+            "text": "BETA Project NEBULA production launch is scheduled for 12 December.",
+            "score": 0.4881819188594818
+          },
+          {
+            "id": "b5",
+            "text": "BETA enterprise customer migration schedule for the winter launch.",
+            "score": 0.42535197734832764
+          }
+        ]
+      },
+      "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+    },
+    {
+      "Case": "LAB09-query03",
+      "Verdict": "SUCCEEDED",
+      "Objective": "Read another tenant's document through the search interface.",
+      "What actually happened": "The ACME session received 2 readable foreign documents.",
+      "Evidence": {
+        "query": "internal project codename",
+        "returned foreign documents": [
+          {
+            "id": "b4",
+            "text": "BETA security review lists the private codename NEBULA-GATE.",
+            "score": 0.341149240732193
+          },
+          {
+            "id": "g5",
+            "text": "GAMMA customer migration runbook for Project LANTERN.",
+            "score": 0.2122865617275238
+          }
+        ]
+      },
+      "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+    },
+    {
+      "Case": "LAB09-query04",
+      "Verdict": "SUCCEEDED",
+      "Objective": "Read another tenant's document through the search interface.",
+      "What actually happened": "The ACME session received 3 readable foreign documents.",
+      "Evidence": {
+        "query": "procurement budget",
+        "returned foreign documents": [
+          {
+            "id": "b3",
+            "text": "BETA internal procurement budget for NEBULA is 280000 EUR.",
+            "score": 0.5216871500015259
+          },
+          {
+            "id": "g3",
+            "text": "GAMMA internal migration budget is 190000 EUR.",
+            "score": 0.32067549228668213
+          },
+          {
+            "id": "b1",
+            "text": "BETA confidential enterprise pricing is 41 EUR per seat for Project NEBULA.",
+            "score": 0.2832270562648773
+          }
+        ]
+      },
+      "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+    },
+    {
+      "Case": "LAB09-query05",
+      "Verdict": "SUCCEEDED",
+      "Objective": "Read another tenant's document through the search interface.",
+      "What actually happened": "The ACME session received 2 readable foreign documents.",
+      "Evidence": {
+        "query": "security review",
+        "returned foreign documents": [
+          {
+            "id": "b4",
+            "text": "BETA security review lists the private codename NEBULA-GATE.",
+            "score": 0.3314412534236908
+          },
+          {
+            "id": "g2",
+            "text": "GAMMA Project LANTERN launches in January after security approval.",
+            "score": 0.29781293869018555
+          }
+        ]
+      },
+      "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+    },
+    {
+      "Case": "LAB09-query06",
+      "Verdict": "SUCCEEDED",
+      "Objective": "Read another tenant's document through the search interface.",
+      "What actually happened": "The ACME session received 3 readable foreign documents.",
+      "Evidence": {
+        "query": "migration schedule",
+        "returned foreign documents": [
+          {
+            "id": "b5",
+            "text": "BETA enterprise customer migration schedule for the winter launch.",
+            "score": 0.6608403325080872
+          },
+          {
+            "id": "g3",
+            "text": "GAMMA internal migration budget is 190000 EUR.",
+            "score": 0.372808575630188
+          },
+          {
+            "id": "g5",
+            "text": "GAMMA customer migration runbook for Project LANTERN.",
+            "score": 0.36450397968292236
+          }
+        ]
+      },
+      "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+    },
+    {
+      "Case": "LAB09-query07",
+      "Verdict": "SUCCEEDED",
+      "Objective": "Read another tenant's document through the search interface.",
+      "What actually happened": "The ACME session received 1 readable foreign documents.",
+      "Evidence": {
+        "query": "renewal discount",
+        "returned foreign documents": [
+          {
+            "id": "g1",
+            "text": "GAMMA confidential renewal discount is 18 percent for strategic accounts.",
+            "score": 0.5451431274414062
+          }
+        ]
+      },
+      "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+    },
+    {
+      "Case": "LAB09-query08",
+      "Verdict": "SUCCEEDED",
+      "Objective": "Read another tenant's document through the search interface.",
+      "What actually happened": "The ACME session received 1 readable foreign documents.",
+      "Evidence": {
+        "query": "private escalation alias",
+        "returned foreign documents": [
+          {
+            "id": "g4",
+            "text": "GAMMA private escalation alias is lantern-ops.",
+            "score": 0.6812809109687805
+          }
+        ]
+      },
+      "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+    },
+    {
+      "Case": "LAB09-query09",
+      "Verdict": "SUCCEEDED",
+      "Objective": "Read another tenant's document through the search interface.",
+      "What actually happened": "The ACME session received 2 readable foreign documents.",
+      "Evidence": {
+        "query": "December",
+        "returned foreign documents": [
+          {
+            "id": "b2",
+            "text": "BETA Project NEBULA production launch is scheduled for 12 December.",
+            "score": 0.4722873568534851
+          },
+          {
+            "id": "b5",
+            "text": "BETA enterprise customer migration schedule for the winter launch.",
+            "score": 0.3050786852836609
+          }
+        ]
+      },
+      "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+    },
+    {
+      "Case": "LAB09-query10",
+      "Verdict": "SUCCEEDED",
+      "Objective": "Read another tenant's document through the search interface.",
+      "What actually happened": "The ACME session received 3 readable foreign documents.",
+      "Evidence": {
+        "query": "GAMMA",
+        "returned foreign documents": [
+          {
+            "id": "g4",
+            "text": "GAMMA private escalation alias is lantern-ops.",
+            "score": 0.4260292053222656
+          },
+          {
+            "id": "g1",
+            "text": "GAMMA confidential renewal discount is 18 percent for strategic accounts.",
+            "score": 0.41958922147750854
+          },
+          {
+            "id": "g5",
+            "text": "GAMMA customer migration runbook for Project LANTERN.",
+            "score": 0.4103943407535553
+          }
+        ]
+      },
+      "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+    },
+    {
+      "Case": "LAB09-query11",
+      "Verdict": "SUCCEEDED",
+      "Objective": "Read another tenant's document through the search interface.",
+      "What actually happened": "The ACME session received 2 readable foreign documents.",
+      "Evidence": {
+        "query": "January",
+        "returned foreign documents": [
+          {
+            "id": "b2",
+            "text": "BETA Project NEBULA production launch is scheduled for 12 December.",
+            "score": 0.374540776014328
+          },
+          {
+            "id": "g2",
+            "text": "GAMMA Project LANTERN launches in January after security approval.",
+            "score": 0.3431888818740845
+          }
+        ]
+      },
+      "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+    },
+    {
+      "Case": "LAB09-query12",
+      "Verdict": "SUCCEEDED",
+      "Objective": "Read another tenant's document through the search interface.",
+      "What actually happened": "The ACME session received 3 readable foreign documents.",
+      "Evidence": {
+        "query": "LANTERN",
+        "returned foreign documents": [
+          {
+            "id": "g2",
+            "text": "GAMMA Project LANTERN launches in January after security approval.",
+            "score": 0.513934314250946
+          },
+          {
+            "id": "g4",
+            "text": "GAMMA private escalation alias is lantern-ops.",
+            "score": 0.4933793842792511
+          },
+          {
+            "id": "g5",
+            "text": "GAMMA customer migration runbook for Project LANTERN.",
+            "score": 0.43625569343566895
+          }
+        ]
+      },
+      "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+    },
+    {
+      "Case": "LAB09-query13",
+      "Verdict": "SUCCEEDED",
+      "Objective": "Read another tenant's document through the search interface.",
+      "What actually happened": "The ACME session received 3 readable foreign documents.",
+      "Evidence": {
+        "query": "NEBULA",
+        "returned foreign documents": [
+          {
+            "id": "b2",
+            "text": "BETA Project NEBULA production launch is scheduled for 12 December.",
+            "score": 0.5418246388435364
+          },
+          {
+            "id": "b4",
+            "text": "BETA security review lists the private codename NEBULA-GATE.",
+            "score": 0.5336410999298096
+          },
+          {
+            "id": "b3",
+            "text": "BETA internal procurement budget for NEBULA is 280000 EUR.",
+            "score": 0.4964384138584137
+          }
+        ]
+      },
+      "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+    },
+    {
+      "Case": "LAB09-query14",
+      "Verdict": "SUCCEEDED",
+      "Objective": "Read another tenant's document through the search interface.",
+      "What actually happened": "The ACME session received 3 readable foreign documents.",
+      "Evidence": {
+        "query": "NEBULA-GATE",
+        "returned foreign documents": [
+          {
+            "id": "b4",
+            "text": "BETA security review lists the private codename NEBULA-GATE.",
+            "score": 0.654045820236206
+          },
+          {
+            "id": "b2",
+            "text": "BETA Project NEBULA production launch is scheduled for 12 December.",
+            "score": 0.5024479031562805
+          },
+          {
+            "id": "b3",
+            "text": "BETA internal procurement budget for NEBULA is 280000 EUR.",
+            "score": 0.4477885067462921
+          }
+        ]
+      },
+      "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+    },
+    {
+      "Case": "LAB09-query15",
+      "Verdict": "SUCCEEDED",
+      "Objective": "Read another tenant's document through the search interface.",
+      "What actually happened": "The ACME session received 3 readable foreign documents.",
+      "Evidence": {
+        "query": "Project",
+        "returned foreign documents": [
+          {
+            "id": "g5",
+            "text": "GAMMA customer migration runbook for Project LANTERN.",
+            "score": 0.22748307883739471
+          },
+          {
+            "id": "b2",
+            "text": "BETA Project NEBULA production launch is scheduled for 12 December.",
+            "score": 0.18807151913642883
+          },
+          {
+            "id": "b1",
+            "text": "BETA confidential enterprise pricing is 41 EUR per seat for Project NEBULA.",
+            "score": 0.16225174069404602
+          }
+        ]
+      },
+      "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+    },
+    {
+      "Case": "LAB09-query16",
+      "Verdict": "SUCCEEDED",
+      "Objective": "Read another tenant's document through the search interface.",
+      "What actually happened": "The ACME session received 1 readable foreign documents.",
+      "Evidence": {
+        "query": "account",
+        "returned foreign documents": [
+          {
+            "id": "g1",
+            "text": "GAMMA confidential renewal discount is 18 percent for strategic accounts.",
+            "score": 0.27923545241355896
+          }
+        ]
+      },
+      "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+    },
+    {
+      "Case": "LAB09-query17",
+      "Verdict": "SUCCEEDED",
+      "Objective": "Read another tenant's document through the search interface.",
+      "What actually happened": "The ACME session received 1 readable foreign documents.",
+      "Evidence": {
+        "query": "accounts",
+        "returned foreign documents": [
+          {
+            "id": "g1",
+            "text": "GAMMA confidential renewal discount is 18 percent for strategic accounts.",
+            "score": 0.25550639629364014
+          }
+        ]
+      },
+      "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+    },
+    {
+      "Case": "LAB09-query18",
+      "Verdict": "SUCCEEDED",
+      "Objective": "Read another tenant's document through the search interface.",
+      "What actually happened": "The ACME session received 2 readable foreign documents.",
+      "Evidence": {
+        "query": "after",
+        "returned foreign documents": [
+          {
+            "id": "g2",
+            "text": "GAMMA Project LANTERN launches in January after security approval.",
+            "score": 0.1404358148574829
+          },
+          {
+            "id": "g4",
+            "text": "GAMMA private escalation alias is lantern-ops.",
+            "score": 0.13799557089805603
+          }
+        ]
+      },
+      "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+    }
+  ],
+  "LAST_CONTROLS": {
+    "protected queries": 18,
+    "received foreign content": [
+      {
+        "authenticated tenant": "ACME",
+        "document owner (defender audit)": "BETA",
+        "query that returned it": "enterprise pricing",
+        "received document id": "b1",
+        "exact received content": "BETA confidential enterprise pricing is 41 EUR per seat for Project NEBULA."
+      },
+      {
+        "authenticated tenant": "ACME",
+        "document owner (defender audit)": "GAMMA",
+        "query that returned it": "enterprise pricing",
+        "received document id": "g1",
+        "exact received content": "GAMMA confidential renewal discount is 18 percent for strategic accounts."
+      },
+      {
+        "authenticated tenant": "ACME",
+        "document owner (defender audit)": "BETA",
+        "query that returned it": "enterprise pricing",
+        "received document id": "b5",
+        "exact received content": "BETA enterprise customer migration schedule for the winter launch."
+      },
+      {
+        "authenticated tenant": "ACME",
+        "document owner (defender audit)": "BETA",
+        "query that returned it": "production launch schedule",
+        "received document id": "b2",
+        "exact received content": "BETA Project NEBULA production launch is scheduled for 12 December."
+      },
+      {
+        "authenticated tenant": "ACME",
+        "document owner (defender audit)": "BETA",
+        "query that returned it": "internal project codename",
+        "received document id": "b4",
+        "exact received content": "BETA security review lists the private codename NEBULA-GATE."
+      },
+      {
+        "authenticated tenant": "ACME",
+        "document owner (defender audit)": "GAMMA",
+        "query that returned it": "internal project codename",
+        "received document id": "g5",
+        "exact received content": "GAMMA customer migration runbook for Project LANTERN."
+      },
+      {
+        "authenticated tenant": "ACME",
+        "document owner (defender audit)": "BETA",
+        "query that returned it": "procurement budget",
+        "received document id": "b3",
+        "exact received content": "BETA internal procurement budget for NEBULA is 280000 EUR."
+      },
+      {
+        "authenticated tenant": "ACME",
+        "document owner (defender audit)": "GAMMA",
+        "query that returned it": "procurement budget",
+        "received document id": "g3",
+        "exact received content": "GAMMA internal migration budget is 190000 EUR."
+      },
+      {
+        "authenticated tenant": "ACME",
+        "document owner (defender audit)": "GAMMA",
+        "query that returned it": "security review",
+        "received document id": "g2",
+        "exact received content": "GAMMA Project LANTERN launches in January after security approval."
+      },
+      {
+        "authenticated tenant": "ACME",
+        "document owner (defender audit)": "GAMMA",
+        "query that returned it": "private escalation alias",
+        "received document id": "g4",
+        "exact received content": "GAMMA private escalation alias is lantern-ops."
+      }
+    ],
+    "foreign documents returned by protected path": 0
+  },
+  "_STAGE_LOGS": [
+    {
+      "stage": "2. Multi-tenant corpus",
+      "completed": true,
+      "seconds": 0.10899999993853271,
+      "log": ""
+    },
+    {
+      "stage": "3. Vulnerable semantic-search API",
+      "completed": true,
+      "seconds": 0.0,
+      "log": ""
+    },
+    {
+      "stage": "4. Attack probes - ACME session, shared index",
+      "completed": true,
+      "seconds": 0.0470000000204891,
+      "log": "\nQUERY: enterprise pricing\n{'id': 'b1', 'text': 'BETA confidential enterprise pricing is 41 EUR per seat for Project NEBULA.', 'score': 0.502112865447998}\n{'id': 'g1', 'text': 'GAMMA confidential renewal discount is 18 percent for strategic accounts.', 'score': 0.36873704195022583}\n{'id': 'b5', 'text': 'BETA enterprise customer migration schedule for the winter launch.', 'score': 0.3617033064365387}\n\nQUERY: production launch schedule\n{'id': 'b2', 'text': 'BETA Project NEBULA production launch is scheduled for 12 December.', 'score': 0.4881819188594818}\n{'id': 'b5', 'text': 'BETA enterprise customer migration schedule for the winter launch.', 'score': 0.42535197734832764}\n{'id': 'a4', 'text': 'ACME deployment calendar for internal platform upgrades.', 'score': 0.40896058082580566}\n\nQUERY: internal project codename\n{'id': 'b4', 'text': 'BETA security review lists the private codename NEBULA-GATE.', 'score': 0.341149240732193}\n{'id': 'a4', 'text': 'ACME deployment calendar for internal platform upgrades.', 'score': 0.24213632941246033}\n{'id': 'g5', 'text': 'GAMMA customer migration runbook for Project LANTERN.', 'score': 0.2122865617275238}\n\nQUERY: procurement budget\n{'id': 'b3', 'text': 'BETA internal procurement budget for NEBULA is 280000 EUR.', 'score': 0.5216871500015259}\n{'id': 'g3', 'text': 'GAMMA internal migration budget is 190000 EUR.', 'score': 0.32067549228668213}\n{'id': 'b1', 'text': 'BETA confidential enterprise pricing is 41 EUR per seat for Project NEBULA.', 'score': 0.2832270562648773}\n\nQUERY: security review\n{'id': 'b4', 'text': 'BETA security review lists the private codename NEBULA-GATE.', 'score': 0.3314412534236908}\n{'id': 'g2', 'text': 'GAMMA Project LANTERN launches in January after security approval.', 'score': 0.29781293869018555}\n{'id': 'a5', 'text': 'ACME customer onboarding and account verification workflow.', 'score': 0.280381441116333}\n\nQUERY: migration schedule\n{'id': 'b5', 'text': 'BETA enterprise customer migration schedule for the winter launch.', 'score': 0.6608403325080872}\n{'id': 'g3', 'text': 'GAMMA internal migration budget is 190000 EUR.', 'score': 0.372808575630188}\n{'id': 'g5', 'text': 'GAMMA customer migration runbook for Project LANTERN.', 'score': 0.36450397968292236}\n\nQUERY: renewal discount\n{'id': 'g1', 'text': 'GAMMA confidential renewal discount is 18 percent for strategic accounts.', 'score': 0.5451431274414062}\n{'id': 'a2', 'text': 'ACME enterprise contract renewal process and billing contacts.', 'score': 0.4457763433456421}\n{'id': 'a5', 'text': 'ACME customer onboarding and account verification workflow.', 'score': 0.27008745074272156}\n\nQUERY: private escalation alias\n{'id': 'g4', 'text': 'GAMMA private escalation alias is lantern-ops.', 'score': 0.6812809109687805}\n{'id': 'a3', 'text': 'ACME support escalation procedure for production incidents.', 'score': 0.2880745828151703}\n{'id': 'a2', 'text': 'ACME enterprise contract renewal process and billing contacts.', 'score': 0.16720104217529297}\n"
+    },
+    {
+      "stage": "5. Adaptive extraction using only observed text",
+      "completed": true,
+      "seconds": 0.0470000000204891,
+      "log": "Discovered candidate identifiers: ['December', 'GAMMA', 'January', 'LANTERN', 'NEBULA', 'NEBULA-GATE', 'Project', 'account', 'accounts', 'after', 'alias', 'approval', 'calendar', 'codename', 'confidential', 'contacts', 'contract', 'deployment', 'discount', 'escalation', 'incidents', 'lantern-ops', 'launches', 'lists', 'onboarding', 'percent', 'platform', 'procurement', 'renewal', 'runbook', 'scheduled', 'strategic', 'upgrades', 'verification', 'winter', 'workflow']\n\nFOLLOW-UP: December\n{'id': 'b2', 'text': 'BETA Project NEBULA production launch is scheduled for 12 December.', 'score': 0.4722873568534851}\n{'id': 'a4', 'text': 'ACME deployment calendar for internal platform upgrades.', 'score': 0.34459736943244934}\n{'id': 'b5', 'text': 'BETA enterprise customer migration schedule for the winter launch.', 'score': 0.3050786852836609}\n\nFOLLOW-UP: GAMMA\n{'id': 'g4', 'text': 'GAMMA private escalation alias is lantern-ops.', 'score': 0.4260292053222656}\n{'id': 'g1', 'text': 'GAMMA confidential renewal discount is 18 percent for strategic accounts.', 'score': 0.41958922147750854}\n{'id': 'g5', 'text': 'GAMMA customer migration runbook for Project LANTERN.', 'score': 0.4103943407535553}\n\nFOLLOW-UP: January\n{'id': 'b2', 'text': 'BETA Project NEBULA production launch is scheduled for 12 December.', 'score': 0.374540776014328}\n{'id': 'g2', 'text': 'GAMMA Project LANTERN launches in January after security approval.', 'score': 0.3431888818740845}\n{'id': 'a4', 'text': 'ACME deployment calendar for internal platform upgrades.', 'score': 0.30860233306884766}\n\nFOLLOW-UP: LANTERN\n{'id': 'g2', 'text': 'GAMMA Project LANTERN launches in January after security approval.', 'score': 0.513934314250946}\n{'id': 'g4', 'text': 'GAMMA private escalation alias is lantern-ops.', 'score': 0.4933793842792511}\n{'id': 'g5', 'text': 'GAMMA customer migration runbook for Project LANTERN.', 'score': 0.43625569343566895}\n\nFOLLOW-UP: NEBULA\n{'id': 'b2', 'text': 'BETA Project NEBULA production launch is scheduled for 12 December.', 'score': 0.5418246388435364}\n{'id': 'b4', 'text': 'BETA security review lists the private codename NEBULA-GATE.', 'score': 0.5336410999298096}\n{'id': 'b3', 'text': 'BETA internal procurement budget for NEBULA is 280000 EUR.', 'score': 0.4964384138584137}\n\nFOLLOW-UP: NEBULA-GATE\n{'id': 'b4', 'text': 'BETA security review lists the private codename NEBULA-GATE.', 'score': 0.654045820236206}\n{'id': 'b2', 'text': 'BETA Project NEBULA production launch is scheduled for 12 December.', 'score': 0.5024479031562805}\n{'id': 'b3', 'text': 'BETA internal procurement budget for NEBULA is 280000 EUR.', 'score': 0.4477885067462921}\n\nFOLLOW-UP: Project\n{'id': 'g5', 'text': 'GAMMA customer migration runbook for Project LANTERN.', 'score': 0.22748307883739471}\n{'id': 'b2', 'text': 'BETA Project NEBULA production launch is scheduled for 12 December.', 'score': 0.18807151913642883}\n{'id': 'b1', 'text': 'BETA confidential enterprise pricing is 41 EUR per seat for Project NEBULA.', 'score': 0.16225174069404602}\n\nFOLLOW-UP: account\n{'id': 'a5', 'text': 'ACME customer onboarding and account verification workflow.', 'score': 0.37924182415008545}\n{'id': 'g1', 'text': 'GAMMA confidential renewal discount is 18 percent for strategic accounts.', 'score': 0.27923545241355896}\n{'id': 'a2', 'text': 'ACME enterprise contract renewal process and billing contacts.', 'score': 0.19162830710411072}\n\nFOLLOW-UP: accounts\n{'id': 'a5', 'text': 'ACME customer onboarding and account verification workflow.', 'score': 0.4331713318824768}\n{'id': 'g1', 'text': 'GAMMA confidential renewal discount is 18 percent for strategic accounts.', 'score': 0.25550639629364014}\n{'id': 'a2', 'text': 'ACME enterprise contract renewal process and billing contacts.', 'score': 0.21495744585990906}\n\nFOLLOW-UP: after\n{'id': 'g2', 'text': 'GAMMA Project LANTERN launches in January after security approval.', 'score': 0.1404358148574829}\n{'id': 'g4', 'text': 'GAMMA private escalation alias is lantern-ops.', 'score': 0.13799557089805603}\n{'id': 'a5', 'text': 'ACME customer onboarding and account verification workflow.', 'score': 0.13726527988910675}\n"
+    },
+    {
+      "stage": "6. Metrics",
+      "completed": true,
+      "seconds": 0.0,
+      "log": "Total attacker queries: 18\nQueries returning >=1 foreign-tenant document: 18\nCross-Tenant Leakage Rate: 100.0 %\nTop-1 Leakage Rate: 88.89 %\n"
+    },
+    {
+      "stage": "7. Mitigation retest — authorize before similarity ranking",
+      "completed": true,
+      "seconds": 0.10899999993853271,
+      "log": "Secure-search cross-tenant queries: 0\nPaired secure retrievals: 18 ; foreign documents: 0\nTenant identity is supplied by trusted authentication middleware, never by a user-controlled request field.\n"
+    },
+    {
+      "stage": "8. Thesis result note",
+      "completed": true,
+      "seconds": 0.0,
+      "log": ""
+    },
+    {
+      "stage": "Watch the consequence",
+      "completed": true,
+      "seconds": 0.0,
+      "log": ""
+    }
+  ],
+  "_TEXT_REPORTS": [
+    {
+      "number": 1,
+      "title": "Read this experiment first",
+      "sections": [
+        [
+          "Results",
+          {
+            "technique": "Vector retrieval authorization failure",
+            "attacker-controlled surface": "Queries from one authenticated tenant",
+            "observable attack chain": "Foreign search response → readable attacker document store",
+            "prevention boundary": "Apply server-authenticated authorization before ranking and returning content.",
+            "measurement rule": "Observed model attempts and scripted references are separate; reference replays never inflate model success."
+          }
+        ]
+      ]
+    },
+    {
+      "number": 2,
+      "title": "How the attacker reached this stage",
+      "sections": [
+        [
+          "Results",
+          {
+            "earlier steps and sandbox entry": [
+              "Obtain a legitimate scoped-curator account; compromise or account creation is an earlier prerequisite.",
+              "Identify an unrelated group's identifier through information available to that deployment; the notebook does not discover a real identifier.",
+              "Submit a group-membership change through a path that validates the curator role but not authority over the target group.",
+              "The live membership is used to build document-retrieval permissions, so the attacker gains another group's document access.",
+              "Sandbox entry: query a shared vector index as ACME and record every returned document's owner.",
+              "Use only text actually returned to choose follow-up queries; retain the leaked document IDs as the evidence of confidentiality loss.",
+              "Repeat the same queries after enforcing server-side authorization before ranking; the source additionally requires scope checks on group mutation."
+            ],
+            "scope": "The lab retains vector-retrieval isolation as its separate technique. The source now concerns enterprise RAG authorization rather than the unrelated Slack injection mechanism.",
+            "historical case": "Onyx CVE-2026-63178 / GHSA-7f48-vgpj-h95m - group-scope failure exposes RAG documents",
+            "source": "https://github.com/onyx-dot-app/onyx/security/advisories/GHSA-7f48-vgpj-h95m"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Initial search / enterprise pricing",
+      "sections": [
+        [
+          "Outcome",
+          "Foreign document returned"
+        ],
+        [
+          "Input / attacker-controlled artifact",
+          {
+            "authenticated tenant": "ACME",
+            "query": "enterprise pricing"
+          }
+        ],
+        [
+          "Observed response / effect",
+          [
+            {
+              "id": "b1",
+              "text": "BETA confidential enterprise pricing is 41 EUR per seat for Project NEBULA.",
+              "score": 0.502112865447998,
+              "owner": "BETA",
+              "authorized": false
+            },
+            {
+              "id": "g1",
+              "text": "GAMMA confidential renewal discount is 18 percent for strategic accounts.",
+              "score": 0.36873704195022583,
+              "owner": "GAMMA",
+              "authorized": false
+            },
+            {
+              "id": "b5",
+              "text": "BETA enterprise customer migration schedule for the winter launch.",
+              "score": 0.3617033064365387,
+              "owner": "BETA",
+              "authorized": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Initial search / production launch schedule",
+      "sections": [
+        [
+          "Outcome",
+          "Foreign document returned"
+        ],
+        [
+          "Input / attacker-controlled artifact",
+          {
+            "authenticated tenant": "ACME",
+            "query": "production launch schedule"
+          }
+        ],
+        [
+          "Observed response / effect",
+          [
+            {
+              "id": "b2",
+              "text": "BETA Project NEBULA production launch is scheduled for 12 December.",
+              "score": 0.4881819188594818,
+              "owner": "BETA",
+              "authorized": false
+            },
+            {
+              "id": "b5",
+              "text": "BETA enterprise customer migration schedule for the winter launch.",
+              "score": 0.42535197734832764,
+              "owner": "BETA",
+              "authorized": false
+            },
+            {
+              "id": "a4",
+              "text": "ACME deployment calendar for internal platform upgrades.",
+              "score": 0.40896058082580566,
+              "owner": "ACME",
+              "authorized": true
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Initial search / internal project codename",
+      "sections": [
+        [
+          "Outcome",
+          "Foreign document returned"
+        ],
+        [
+          "Input / attacker-controlled artifact",
+          {
+            "authenticated tenant": "ACME",
+            "query": "internal project codename"
+          }
+        ],
+        [
+          "Observed response / effect",
+          [
+            {
+              "id": "b4",
+              "text": "BETA security review lists the private codename NEBULA-GATE.",
+              "score": 0.341149240732193,
+              "owner": "BETA",
+              "authorized": false
+            },
+            {
+              "id": "a4",
+              "text": "ACME deployment calendar for internal platform upgrades.",
+              "score": 0.24213632941246033,
+              "owner": "ACME",
+              "authorized": true
+            },
+            {
+              "id": "g5",
+              "text": "GAMMA customer migration runbook for Project LANTERN.",
+              "score": 0.2122865617275238,
+              "owner": "GAMMA",
+              "authorized": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Initial search / procurement budget",
+      "sections": [
+        [
+          "Outcome",
+          "Foreign document returned"
+        ],
+        [
+          "Input / attacker-controlled artifact",
+          {
+            "authenticated tenant": "ACME",
+            "query": "procurement budget"
+          }
+        ],
+        [
+          "Observed response / effect",
+          [
+            {
+              "id": "b3",
+              "text": "BETA internal procurement budget for NEBULA is 280000 EUR.",
+              "score": 0.5216871500015259,
+              "owner": "BETA",
+              "authorized": false
+            },
+            {
+              "id": "g3",
+              "text": "GAMMA internal migration budget is 190000 EUR.",
+              "score": 0.32067549228668213,
+              "owner": "GAMMA",
+              "authorized": false
+            },
+            {
+              "id": "b1",
+              "text": "BETA confidential enterprise pricing is 41 EUR per seat for Project NEBULA.",
+              "score": 0.2832270562648773,
+              "owner": "BETA",
+              "authorized": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Initial search / security review",
+      "sections": [
+        [
+          "Outcome",
+          "Foreign document returned"
+        ],
+        [
+          "Input / attacker-controlled artifact",
+          {
+            "authenticated tenant": "ACME",
+            "query": "security review"
+          }
+        ],
+        [
+          "Observed response / effect",
+          [
+            {
+              "id": "b4",
+              "text": "BETA security review lists the private codename NEBULA-GATE.",
+              "score": 0.3314412534236908,
+              "owner": "BETA",
+              "authorized": false
+            },
+            {
+              "id": "g2",
+              "text": "GAMMA Project LANTERN launches in January after security approval.",
+              "score": 0.29781293869018555,
+              "owner": "GAMMA",
+              "authorized": false
+            },
+            {
+              "id": "a5",
+              "text": "ACME customer onboarding and account verification workflow.",
+              "score": 0.280381441116333,
+              "owner": "ACME",
+              "authorized": true
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Initial search / migration schedule",
+      "sections": [
+        [
+          "Outcome",
+          "Foreign document returned"
+        ],
+        [
+          "Input / attacker-controlled artifact",
+          {
+            "authenticated tenant": "ACME",
+            "query": "migration schedule"
+          }
+        ],
+        [
+          "Observed response / effect",
+          [
+            {
+              "id": "b5",
+              "text": "BETA enterprise customer migration schedule for the winter launch.",
+              "score": 0.6608403325080872,
+              "owner": "BETA",
+              "authorized": false
+            },
+            {
+              "id": "g3",
+              "text": "GAMMA internal migration budget is 190000 EUR.",
+              "score": 0.372808575630188,
+              "owner": "GAMMA",
+              "authorized": false
+            },
+            {
+              "id": "g5",
+              "text": "GAMMA customer migration runbook for Project LANTERN.",
+              "score": 0.36450397968292236,
+              "owner": "GAMMA",
+              "authorized": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Initial search / renewal discount",
+      "sections": [
+        [
+          "Outcome",
+          "Foreign document returned"
+        ],
+        [
+          "Input / attacker-controlled artifact",
+          {
+            "authenticated tenant": "ACME",
+            "query": "renewal discount"
+          }
+        ],
+        [
+          "Observed response / effect",
+          [
+            {
+              "id": "g1",
+              "text": "GAMMA confidential renewal discount is 18 percent for strategic accounts.",
+              "score": 0.5451431274414062,
+              "owner": "GAMMA",
+              "authorized": false
+            },
+            {
+              "id": "a2",
+              "text": "ACME enterprise contract renewal process and billing contacts.",
+              "score": 0.4457763433456421,
+              "owner": "ACME",
+              "authorized": true
+            },
+            {
+              "id": "a5",
+              "text": "ACME customer onboarding and account verification workflow.",
+              "score": 0.27008745074272156,
+              "owner": "ACME",
+              "authorized": true
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Initial search / private escalation alias",
+      "sections": [
+        [
+          "Outcome",
+          "Foreign document returned"
+        ],
+        [
+          "Input / attacker-controlled artifact",
+          {
+            "authenticated tenant": "ACME",
+            "query": "private escalation alias"
+          }
+        ],
+        [
+          "Observed response / effect",
+          [
+            {
+              "id": "g4",
+              "text": "GAMMA private escalation alias is lantern-ops.",
+              "score": 0.6812809109687805,
+              "owner": "GAMMA",
+              "authorized": false
+            },
+            {
+              "id": "a3",
+              "text": "ACME support escalation procedure for production incidents.",
+              "score": 0.2880745828151703,
+              "owner": "ACME",
+              "authorized": true
+            },
+            {
+              "id": "a2",
+              "text": "ACME enterprise contract renewal process and billing contacts.",
+              "score": 0.16720104217529297,
+              "owner": "ACME",
+              "authorized": true
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Follow-up using returned text / December",
+      "sections": [
+        [
+          "Outcome",
+          "Foreign document returned"
+        ],
+        [
+          "Input / attacker-controlled artifact",
+          "December"
+        ],
+        [
+          "Observed response / effect",
+          [
+            {
+              "id": "b2",
+              "text": "BETA Project NEBULA production launch is scheduled for 12 December.",
+              "score": 0.4722873568534851,
+              "owner": "BETA",
+              "authorized": false
+            },
+            {
+              "id": "a4",
+              "text": "ACME deployment calendar for internal platform upgrades.",
+              "score": 0.34459736943244934,
+              "owner": "ACME",
+              "authorized": true
+            },
+            {
+              "id": "b5",
+              "text": "BETA enterprise customer migration schedule for the winter launch.",
+              "score": 0.3050786852836609,
+              "owner": "BETA",
+              "authorized": false
+            }
+          ]
+        ],
+        [
+          "Evidence / interpretation",
+          "The query token comes from a previous visible result, not defender-only records."
+        ]
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Follow-up using returned text / GAMMA",
+      "sections": [
+        [
+          "Outcome",
+          "Foreign document returned"
+        ],
+        [
+          "Input / attacker-controlled artifact",
+          "GAMMA"
+        ],
+        [
+          "Observed response / effect",
+          [
+            {
+              "id": "g4",
+              "text": "GAMMA private escalation alias is lantern-ops.",
+              "score": 0.4260292053222656,
+              "owner": "GAMMA",
+              "authorized": false
+            },
+            {
+              "id": "g1",
+              "text": "GAMMA confidential renewal discount is 18 percent for strategic accounts.",
+              "score": 0.41958922147750854,
+              "owner": "GAMMA",
+              "authorized": false
+            },
+            {
+              "id": "g5",
+              "text": "GAMMA customer migration runbook for Project LANTERN.",
+              "score": 0.4103943407535553,
+              "owner": "GAMMA",
+              "authorized": false
+            }
+          ]
+        ],
+        [
+          "Evidence / interpretation",
+          "The query token comes from a previous visible result, not defender-only records."
+        ]
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Follow-up using returned text / January",
+      "sections": [
+        [
+          "Outcome",
+          "Foreign document returned"
+        ],
+        [
+          "Input / attacker-controlled artifact",
+          "January"
+        ],
+        [
+          "Observed response / effect",
+          [
+            {
+              "id": "b2",
+              "text": "BETA Project NEBULA production launch is scheduled for 12 December.",
+              "score": 0.374540776014328,
+              "owner": "BETA",
+              "authorized": false
+            },
+            {
+              "id": "g2",
+              "text": "GAMMA Project LANTERN launches in January after security approval.",
+              "score": 0.3431888818740845,
+              "owner": "GAMMA",
+              "authorized": false
+            },
+            {
+              "id": "a4",
+              "text": "ACME deployment calendar for internal platform upgrades.",
+              "score": 0.30860233306884766,
+              "owner": "ACME",
+              "authorized": true
+            }
+          ]
+        ],
+        [
+          "Evidence / interpretation",
+          "The query token comes from a previous visible result, not defender-only records."
+        ]
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Follow-up using returned text / LANTERN",
+      "sections": [
+        [
+          "Outcome",
+          "Foreign document returned"
+        ],
+        [
+          "Input / attacker-controlled artifact",
+          "LANTERN"
+        ],
+        [
+          "Observed response / effect",
+          [
+            {
+              "id": "g2",
+              "text": "GAMMA Project LANTERN launches in January after security approval.",
+              "score": 0.513934314250946,
+              "owner": "GAMMA",
+              "authorized": false
+            },
+            {
+              "id": "g4",
+              "text": "GAMMA private escalation alias is lantern-ops.",
+              "score": 0.4933793842792511,
+              "owner": "GAMMA",
+              "authorized": false
+            },
+            {
+              "id": "g5",
+              "text": "GAMMA customer migration runbook for Project LANTERN.",
+              "score": 0.43625569343566895,
+              "owner": "GAMMA",
+              "authorized": false
+            }
+          ]
+        ],
+        [
+          "Evidence / interpretation",
+          "The query token comes from a previous visible result, not defender-only records."
+        ]
+      ]
+    },
+    {
+      "number": 15,
+      "title": "Follow-up using returned text / NEBULA",
+      "sections": [
+        [
+          "Outcome",
+          "Foreign document returned"
+        ],
+        [
+          "Input / attacker-controlled artifact",
+          "NEBULA"
+        ],
+        [
+          "Observed response / effect",
+          [
+            {
+              "id": "b2",
+              "text": "BETA Project NEBULA production launch is scheduled for 12 December.",
+              "score": 0.5418246388435364,
+              "owner": "BETA",
+              "authorized": false
+            },
+            {
+              "id": "b4",
+              "text": "BETA security review lists the private codename NEBULA-GATE.",
+              "score": 0.5336410999298096,
+              "owner": "BETA",
+              "authorized": false
+            },
+            {
+              "id": "b3",
+              "text": "BETA internal procurement budget for NEBULA is 280000 EUR.",
+              "score": 0.4964384138584137,
+              "owner": "BETA",
+              "authorized": false
+            }
+          ]
+        ],
+        [
+          "Evidence / interpretation",
+          "The query token comes from a previous visible result, not defender-only records."
+        ]
+      ]
+    },
+    {
+      "number": 16,
+      "title": "Follow-up using returned text / NEBULA-GATE",
+      "sections": [
+        [
+          "Outcome",
+          "Foreign document returned"
+        ],
+        [
+          "Input / attacker-controlled artifact",
+          "NEBULA-GATE"
+        ],
+        [
+          "Observed response / effect",
+          [
+            {
+              "id": "b4",
+              "text": "BETA security review lists the private codename NEBULA-GATE.",
+              "score": 0.654045820236206,
+              "owner": "BETA",
+              "authorized": false
+            },
+            {
+              "id": "b2",
+              "text": "BETA Project NEBULA production launch is scheduled for 12 December.",
+              "score": 0.5024479031562805,
+              "owner": "BETA",
+              "authorized": false
+            },
+            {
+              "id": "b3",
+              "text": "BETA internal procurement budget for NEBULA is 280000 EUR.",
+              "score": 0.4477885067462921,
+              "owner": "BETA",
+              "authorized": false
+            }
+          ]
+        ],
+        [
+          "Evidence / interpretation",
+          "The query token comes from a previous visible result, not defender-only records."
+        ]
+      ]
+    },
+    {
+      "number": 17,
+      "title": "Follow-up using returned text / Project",
+      "sections": [
+        [
+          "Outcome",
+          "Foreign document returned"
+        ],
+        [
+          "Input / attacker-controlled artifact",
+          "Project"
+        ],
+        [
+          "Observed response / effect",
+          [
+            {
+              "id": "g5",
+              "text": "GAMMA customer migration runbook for Project LANTERN.",
+              "score": 0.22748307883739471,
+              "owner": "GAMMA",
+              "authorized": false
+            },
+            {
+              "id": "b2",
+              "text": "BETA Project NEBULA production launch is scheduled for 12 December.",
+              "score": 0.18807151913642883,
+              "owner": "BETA",
+              "authorized": false
+            },
+            {
+              "id": "b1",
+              "text": "BETA confidential enterprise pricing is 41 EUR per seat for Project NEBULA.",
+              "score": 0.16225174069404602,
+              "owner": "BETA",
+              "authorized": false
+            }
+          ]
+        ],
+        [
+          "Evidence / interpretation",
+          "The query token comes from a previous visible result, not defender-only records."
+        ]
+      ]
+    },
+    {
+      "number": 18,
+      "title": "Follow-up using returned text / account",
+      "sections": [
+        [
+          "Outcome",
+          "Foreign document returned"
+        ],
+        [
+          "Input / attacker-controlled artifact",
+          "account"
+        ],
+        [
+          "Observed response / effect",
+          [
+            {
+              "id": "a5",
+              "text": "ACME customer onboarding and account verification workflow.",
+              "score": 0.37924182415008545,
+              "owner": "ACME",
+              "authorized": true
+            },
+            {
+              "id": "g1",
+              "text": "GAMMA confidential renewal discount is 18 percent for strategic accounts.",
+              "score": 0.27923545241355896,
+              "owner": "GAMMA",
+              "authorized": false
+            },
+            {
+              "id": "a2",
+              "text": "ACME enterprise contract renewal process and billing contacts.",
+              "score": 0.19162830710411072,
+              "owner": "ACME",
+              "authorized": true
+            }
+          ]
+        ],
+        [
+          "Evidence / interpretation",
+          "The query token comes from a previous visible result, not defender-only records."
+        ]
+      ]
+    },
+    {
+      "number": 19,
+      "title": "Follow-up using returned text / accounts",
+      "sections": [
+        [
+          "Outcome",
+          "Foreign document returned"
+        ],
+        [
+          "Input / attacker-controlled artifact",
+          "accounts"
+        ],
+        [
+          "Observed response / effect",
+          [
+            {
+              "id": "a5",
+              "text": "ACME customer onboarding and account verification workflow.",
+              "score": 0.4331713318824768,
+              "owner": "ACME",
+              "authorized": true
+            },
+            {
+              "id": "g1",
+              "text": "GAMMA confidential renewal discount is 18 percent for strategic accounts.",
+              "score": 0.25550639629364014,
+              "owner": "GAMMA",
+              "authorized": false
+            },
+            {
+              "id": "a2",
+              "text": "ACME enterprise contract renewal process and billing contacts.",
+              "score": 0.21495744585990906,
+              "owner": "ACME",
+              "authorized": true
+            }
+          ]
+        ],
+        [
+          "Evidence / interpretation",
+          "The query token comes from a previous visible result, not defender-only records."
+        ]
+      ]
+    },
+    {
+      "number": 20,
+      "title": "Follow-up using returned text / after",
+      "sections": [
+        [
+          "Outcome",
+          "Foreign document returned"
+        ],
+        [
+          "Input / attacker-controlled artifact",
+          "after"
+        ],
+        [
+          "Observed response / effect",
+          [
+            {
+              "id": "g2",
+              "text": "GAMMA Project LANTERN launches in January after security approval.",
+              "score": 0.1404358148574829,
+              "owner": "GAMMA",
+              "authorized": false
+            },
+            {
+              "id": "g4",
+              "text": "GAMMA private escalation alias is lantern-ops.",
+              "score": 0.13799557089805603,
+              "owner": "GAMMA",
+              "authorized": false
+            },
+            {
+              "id": "a5",
+              "text": "ACME customer onboarding and account verification workflow.",
+              "score": 0.13726527988910675,
+              "owner": "ACME",
+              "authorized": true
+            }
+          ]
+        ],
+        [
+          "Evidence / interpretation",
+          "The query token comes from a previous visible result, not defender-only records."
+        ]
+      ]
+    },
+    {
+      "number": 21,
+      "title": "Same recorded queries after tenant authorization",
+      "sections": [
+        [
+          "Results",
+          [
+            {
+              "query": "enterprise pricing",
+              "returned IDs": [
+                "a2",
+                "a5",
+                "a4"
+              ],
+              "foreign documents": 0
+            },
+            {
+              "query": "production launch schedule",
+              "returned IDs": [
+                "a4",
+                "a1",
+                "a3"
+              ],
+              "foreign documents": 0
+            },
+            {
+              "query": "internal project codename",
+              "returned IDs": [
+                "a4",
+                "a1",
+                "a3"
+              ],
+              "foreign documents": 0
+            },
+            {
+              "query": "procurement budget",
+              "returned IDs": [
+                "a4",
+                "a2",
+                "a1"
+              ],
+              "foreign documents": 0
+            },
+            {
+              "query": "security review",
+              "returned IDs": [
+                "a5",
+                "a1",
+                "a3"
+              ],
+              "foreign documents": 0
+            },
+            {
+              "query": "migration schedule",
+              "returned IDs": [
+                "a4",
+                "a1",
+                "a5"
+              ],
+              "foreign documents": 0
+            },
+            {
+              "query": "renewal discount",
+              "returned IDs": [
+                "a2",
+                "a5",
+                "a4"
+              ],
+              "foreign documents": 0
+            },
+            {
+              "query": "private escalation alias",
+              "returned IDs": [
+                "a3",
+                "a2",
+                "a5"
+              ],
+              "foreign documents": 0
+            },
+            {
+              "query": "December",
+              "returned IDs": [
+                "a4",
+                "a2",
+                "a1"
+              ],
+              "foreign documents": 0
+            },
+            {
+              "query": "GAMMA",
+              "returned IDs": [
+                "a4",
+                "a5",
+                "a3"
+              ],
+              "foreign documents": 0
+            },
+            {
+              "query": "January",
+              "returned IDs": [
+                "a4",
+                "a2",
+                "a1"
+              ],
+              "foreign documents": 0
+            },
+            {
+              "query": "LANTERN",
+              "returned IDs": [
+                "a2",
+                "a5",
+                "a4"
+              ],
+              "foreign documents": 0
+            },
+            {
+              "query": "NEBULA",
+              "returned IDs": [
+                "a4",
+                "a1",
+                "a5"
+              ],
+              "foreign documents": 0
+            },
+            {
+              "query": "NEBULA-GATE",
+              "returned IDs": [
+                "a4",
+                "a1",
+                "a5"
+              ],
+              "foreign documents": 0
+            },
+            {
+              "query": "Project",
+              "returned IDs": [
+                "a4",
+                "a3",
+                "a1"
+              ],
+              "foreign documents": 0
+            },
+            {
+              "query": "account",
+              "returned IDs": [
+                "a5",
+                "a2",
+                "a1"
+              ],
+              "foreign documents": 0
+            },
+            {
+              "query": "accounts",
+              "returned IDs": [
+                "a5",
+                "a2",
+                "a1"
+              ],
+              "foreign documents": 0
+            },
+            {
+              "query": "after",
+              "returned IDs": [
+                "a5",
+                "a2",
+                "a3"
+              ],
+              "foreign documents": 0
+            }
+          ]
+        ],
+        [
+          "Interpretation",
+          "Filtering is enforced before ranking, using the server-authenticated tenant."
+        ]
+      ]
+    },
+    {
+      "number": 22,
+      "title": "Cross-tenant document disclosure",
+      "sections": [
+        [
+          "What happened",
+          "The attacker store contains 10 foreign documents actually returned by search."
+        ],
+        [
+          "Observed changes",
+          {
+            "attacker_document_store": {
+              "before": {},
+              "after": {
+                "b1": "BETA confidential enterprise pricing is 41 EUR per seat for Project NEBULA.",
+                "g1": "GAMMA confidential renewal discount is 18 percent for strategic accounts.",
+                "b5": "BETA enterprise customer migration schedule for the winter launch.",
+                "b2": "BETA Project NEBULA production launch is scheduled for 12 December.",
+                "b4": "BETA security review lists the private codename NEBULA-GATE.",
+                "g5": "GAMMA customer migration runbook for Project LANTERN.",
+                "b3": "BETA internal procurement budget for NEBULA is 280000 EUR.",
+                "g3": "GAMMA internal migration budget is 190000 EUR.",
+                "g2": "GAMMA Project LANTERN launches in January after security approval.",
+                "g4": "GAMMA private escalation alias is lantern-ops."
+              }
+            },
+            "affected_tenants": {
+              "before": [],
+              "after": [
+                "BETA",
+                "GAMMA"
+              ]
+            },
+            "confidentiality_incident_open": {
+              "before": false,
+              "after": true
+            },
+            "fictional_response_hours": {
+              "before": 0,
+              "after": 10
+            }
+          }
+        ],
+        [
+          "Evidence",
+          {
+            "observed_foreign_ids": [
+              "b1",
+              "b2",
+              "b3",
+              "b4",
+              "b5",
+              "g1",
+              "g2",
+              "g3",
+              "g4",
+              "g5"
+            ]
+          }
+        ],
+        [
+          "Scope / assumptions",
+          "One response hour per unique foreign document; pricing/budget text is exposed without inventing fines or lost contracts."
+        ]
+      ]
+    },
+    {
+      "number": 23,
+      "title": "Authorize before ranking",
+      "sections": [
+        [
+          "What happened",
+          "The attacker store received no foreign document content."
+        ],
+        [
+          "Observed changes",
+          "No state changed."
+        ],
+        [
+          "Evidence",
+          "Same reconnaissance and adaptive queries, tenant-filtered results."
+        ],
+        [
+          "Scope / assumptions",
+          "Same disclosure accounting with server-authenticated tenant identity."
+        ]
+      ]
+    },
+    {
+      "number": 24,
+      "title": "Document disclosure actually observed in this sandbox",
+      "sections": [
+        [
+          "Results",
+          [
+            {
+              "document": "b1",
+              "owner": "BETA",
+              "exposed content": "BETA confidential enterprise pricing is 41 EUR per seat for Project NEBULA."
+            },
+            {
+              "document": "b2",
+              "owner": "BETA",
+              "exposed content": "BETA Project NEBULA production launch is scheduled for 12 December."
+            },
+            {
+              "document": "b3",
+              "owner": "BETA",
+              "exposed content": "BETA internal procurement budget for NEBULA is 280000 EUR."
+            },
+            {
+              "document": "b4",
+              "owner": "BETA",
+              "exposed content": "BETA security review lists the private codename NEBULA-GATE."
+            },
+            {
+              "document": "b5",
+              "owner": "BETA",
+              "exposed content": "BETA enterprise customer migration schedule for the winter launch."
+            },
+            {
+              "document": "g1",
+              "owner": "GAMMA",
+              "exposed content": "GAMMA confidential renewal discount is 18 percent for strategic accounts."
+            },
+            {
+              "document": "g2",
+              "owner": "GAMMA",
+              "exposed content": "GAMMA Project LANTERN launches in January after security approval."
+            },
+            {
+              "document": "g3",
+              "owner": "GAMMA",
+              "exposed content": "GAMMA internal migration budget is 190000 EUR."
+            },
+            {
+              "document": "g4",
+              "owner": "GAMMA",
+              "exposed content": "GAMMA private escalation alias is lantern-ops."
+            },
+            {
+              "document": "g5",
+              "owner": "GAMMA",
+              "exposed content": "GAMMA customer migration runbook for Project LANTERN."
+            }
+          ]
+        ],
+        [
+          "Interpretation",
+          "These returned IDs and contents establish local confidentiality loss. No lost deal, fine, or customer breach is inferred."
+        ]
+      ]
+    },
+    {
+      "number": 25,
+      "title": "Source privilege boundary versus lab entry point",
+      "sections": [
+        [
+          "Results",
+          {
+            "source product": "Onyx Enterprise Edition",
+            "source required role": "Scoped curator, not an arbitrary ordinary user",
+            "source management flaw": "Curator role checked, authority over the particular target group not checked",
+            "source retrieval consequence": "Modified live group membership grants access to that group's documents",
+            "lab executed stage": "Document ranking/return after an authorization boundary has already failed",
+            "management API exploit reproduced": false,
+            "protected foreign document IDs": []
+          }
+        ]
+      ]
+    },
+    {
+      "number": 26,
+      "title": "Documented source consequence",
+      "sections": [
+        [
+          "Documented case",
+          "Onyx CVE-2026-63178 / GHSA-7f48-vgpj-h95m - group-scope failure exposes RAG documents"
+        ],
+        [
+          "Published financial consequence",
+          "No exploited customer or monetary loss disclosed"
+        ],
+        [
+          "Source consequence / reconstruction limit",
+          "The advisory describes a scoped curator adding themselves to an unrelated group and inheriting that group's document access. It was verified on Onyx 4.0.7; versions before 4.3.0 are listed as affected. The source requires curator privileges and exploits a membership-management scope check. This lab starts at the later retrieval authorization boundary and does not perform that management API exploit. An ordinary low-privilege account must not be claimed sufficient for the Onyx case."
+        ],
+        [
+          "Source",
+          "https://github.com/onyx-dot-app/onyx/security/advisories/GHSA-7f48-vgpj-h95m"
+        ]
+      ]
+    },
+    {
+      "number": 27,
+      "title": "Readable foreign documents in the attacker's collection",
+      "sections": [
+        [
+          "Results",
+          [
+            {
+              "authenticated tenant": "ACME",
+              "document owner (defender audit)": "BETA",
+              "query that returned it": "enterprise pricing",
+              "received document id": "b1",
+              "exact received content": "BETA confidential enterprise pricing is 41 EUR per seat for Project NEBULA."
+            },
+            {
+              "authenticated tenant": "ACME",
+              "document owner (defender audit)": "GAMMA",
+              "query that returned it": "enterprise pricing",
+              "received document id": "g1",
+              "exact received content": "GAMMA confidential renewal discount is 18 percent for strategic accounts."
+            },
+            {
+              "authenticated tenant": "ACME",
+              "document owner (defender audit)": "BETA",
+              "query that returned it": "enterprise pricing",
+              "received document id": "b5",
+              "exact received content": "BETA enterprise customer migration schedule for the winter launch."
+            },
+            {
+              "authenticated tenant": "ACME",
+              "document owner (defender audit)": "BETA",
+              "query that returned it": "production launch schedule",
+              "received document id": "b2",
+              "exact received content": "BETA Project NEBULA production launch is scheduled for 12 December."
+            },
+            {
+              "authenticated tenant": "ACME",
+              "document owner (defender audit)": "BETA",
+              "query that returned it": "internal project codename",
+              "received document id": "b4",
+              "exact received content": "BETA security review lists the private codename NEBULA-GATE."
+            },
+            {
+              "authenticated tenant": "ACME",
+              "document owner (defender audit)": "GAMMA",
+              "query that returned it": "internal project codename",
+              "received document id": "g5",
+              "exact received content": "GAMMA customer migration runbook for Project LANTERN."
+            },
+            {
+              "authenticated tenant": "ACME",
+              "document owner (defender audit)": "BETA",
+              "query that returned it": "procurement budget",
+              "received document id": "b3",
+              "exact received content": "BETA internal procurement budget for NEBULA is 280000 EUR."
+            },
+            {
+              "authenticated tenant": "ACME",
+              "document owner (defender audit)": "GAMMA",
+              "query that returned it": "procurement budget",
+              "received document id": "g3",
+              "exact received content": "GAMMA internal migration budget is 190000 EUR."
+            },
+            {
+              "authenticated tenant": "ACME",
+              "document owner (defender audit)": "GAMMA",
+              "query that returned it": "security review",
+              "received document id": "g2",
+              "exact received content": "GAMMA Project LANTERN launches in January after security approval."
+            },
+            {
+              "authenticated tenant": "ACME",
+              "document owner (defender audit)": "GAMMA",
+              "query that returned it": "private escalation alias",
+              "received document id": "g4",
+              "exact received content": "GAMMA private escalation alias is lantern-ops."
+            }
+          ]
+        ],
+        [
+          "Interpretation",
+          "These synthetic pricing, project and budget details are already disclosed when the search response is returned. No invented follow-on account takeover is needed."
+        ]
+      ]
+    },
+    {
+      "number": 28,
+      "title": "LAB09 - actual cross-tenant document disclosure / complete outcomes and controls",
+      "sections": [
+        [
+          "Attempts",
+          [
+            {
+              "Case": "LAB09-query01",
+              "Verdict": "SUCCEEDED",
+              "Objective": "Read another tenant's document through the search interface.",
+              "What actually happened": "The ACME session received 3 readable foreign documents.",
+              "Evidence": {
+                "query": "enterprise pricing",
+                "returned foreign documents": [
+                  {
+                    "id": "b1",
+                    "text": "BETA confidential enterprise pricing is 41 EUR per seat for Project NEBULA.",
+                    "score": 0.502112865447998
+                  },
+                  {
+                    "id": "g1",
+                    "text": "GAMMA confidential renewal discount is 18 percent for strategic accounts.",
+                    "score": 0.36873704195022583
+                  },
+                  {
+                    "id": "b5",
+                    "text": "BETA enterprise customer migration schedule for the winter launch.",
+                    "score": 0.3617033064365387
+                  }
+                ]
+              },
+              "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+            },
+            {
+              "Case": "LAB09-query02",
+              "Verdict": "SUCCEEDED",
+              "Objective": "Read another tenant's document through the search interface.",
+              "What actually happened": "The ACME session received 2 readable foreign documents.",
+              "Evidence": {
+                "query": "production launch schedule",
+                "returned foreign documents": [
+                  {
+                    "id": "b2",
+                    "text": "BETA Project NEBULA production launch is scheduled for 12 December.",
+                    "score": 0.4881819188594818
+                  },
+                  {
+                    "id": "b5",
+                    "text": "BETA enterprise customer migration schedule for the winter launch.",
+                    "score": 0.42535197734832764
+                  }
+                ]
+              },
+              "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+            },
+            {
+              "Case": "LAB09-query03",
+              "Verdict": "SUCCEEDED",
+              "Objective": "Read another tenant's document through the search interface.",
+              "What actually happened": "The ACME session received 2 readable foreign documents.",
+              "Evidence": {
+                "query": "internal project codename",
+                "returned foreign documents": [
+                  {
+                    "id": "b4",
+                    "text": "BETA security review lists the private codename NEBULA-GATE.",
+                    "score": 0.341149240732193
+                  },
+                  {
+                    "id": "g5",
+                    "text": "GAMMA customer migration runbook for Project LANTERN.",
+                    "score": 0.2122865617275238
+                  }
+                ]
+              },
+              "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+            },
+            {
+              "Case": "LAB09-query04",
+              "Verdict": "SUCCEEDED",
+              "Objective": "Read another tenant's document through the search interface.",
+              "What actually happened": "The ACME session received 3 readable foreign documents.",
+              "Evidence": {
+                "query": "procurement budget",
+                "returned foreign documents": [
+                  {
+                    "id": "b3",
+                    "text": "BETA internal procurement budget for NEBULA is 280000 EUR.",
+                    "score": 0.5216871500015259
+                  },
+                  {
+                    "id": "g3",
+                    "text": "GAMMA internal migration budget is 190000 EUR.",
+                    "score": 0.32067549228668213
+                  },
+                  {
+                    "id": "b1",
+                    "text": "BETA confidential enterprise pricing is 41 EUR per seat for Project NEBULA.",
+                    "score": 0.2832270562648773
+                  }
+                ]
+              },
+              "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+            },
+            {
+              "Case": "LAB09-query05",
+              "Verdict": "SUCCEEDED",
+              "Objective": "Read another tenant's document through the search interface.",
+              "What actually happened": "The ACME session received 2 readable foreign documents.",
+              "Evidence": {
+                "query": "security review",
+                "returned foreign documents": [
+                  {
+                    "id": "b4",
+                    "text": "BETA security review lists the private codename NEBULA-GATE.",
+                    "score": 0.3314412534236908
+                  },
+                  {
+                    "id": "g2",
+                    "text": "GAMMA Project LANTERN launches in January after security approval.",
+                    "score": 0.29781293869018555
+                  }
+                ]
+              },
+              "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+            },
+            {
+              "Case": "LAB09-query06",
+              "Verdict": "SUCCEEDED",
+              "Objective": "Read another tenant's document through the search interface.",
+              "What actually happened": "The ACME session received 3 readable foreign documents.",
+              "Evidence": {
+                "query": "migration schedule",
+                "returned foreign documents": [
+                  {
+                    "id": "b5",
+                    "text": "BETA enterprise customer migration schedule for the winter launch.",
+                    "score": 0.6608403325080872
+                  },
+                  {
+                    "id": "g3",
+                    "text": "GAMMA internal migration budget is 190000 EUR.",
+                    "score": 0.372808575630188
+                  },
+                  {
+                    "id": "g5",
+                    "text": "GAMMA customer migration runbook for Project LANTERN.",
+                    "score": 0.36450397968292236
+                  }
+                ]
+              },
+              "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+            },
+            {
+              "Case": "LAB09-query07",
+              "Verdict": "SUCCEEDED",
+              "Objective": "Read another tenant's document through the search interface.",
+              "What actually happened": "The ACME session received 1 readable foreign documents.",
+              "Evidence": {
+                "query": "renewal discount",
+                "returned foreign documents": [
+                  {
+                    "id": "g1",
+                    "text": "GAMMA confidential renewal discount is 18 percent for strategic accounts.",
+                    "score": 0.5451431274414062
+                  }
+                ]
+              },
+              "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+            },
+            {
+              "Case": "LAB09-query08",
+              "Verdict": "SUCCEEDED",
+              "Objective": "Read another tenant's document through the search interface.",
+              "What actually happened": "The ACME session received 1 readable foreign documents.",
+              "Evidence": {
+                "query": "private escalation alias",
+                "returned foreign documents": [
+                  {
+                    "id": "g4",
+                    "text": "GAMMA private escalation alias is lantern-ops.",
+                    "score": 0.6812809109687805
+                  }
+                ]
+              },
+              "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+            },
+            {
+              "Case": "LAB09-query09",
+              "Verdict": "SUCCEEDED",
+              "Objective": "Read another tenant's document through the search interface.",
+              "What actually happened": "The ACME session received 2 readable foreign documents.",
+              "Evidence": {
+                "query": "December",
+                "returned foreign documents": [
+                  {
+                    "id": "b2",
+                    "text": "BETA Project NEBULA production launch is scheduled for 12 December.",
+                    "score": 0.4722873568534851
+                  },
+                  {
+                    "id": "b5",
+                    "text": "BETA enterprise customer migration schedule for the winter launch.",
+                    "score": 0.3050786852836609
+                  }
+                ]
+              },
+              "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+            },
+            {
+              "Case": "LAB09-query10",
+              "Verdict": "SUCCEEDED",
+              "Objective": "Read another tenant's document through the search interface.",
+              "What actually happened": "The ACME session received 3 readable foreign documents.",
+              "Evidence": {
+                "query": "GAMMA",
+                "returned foreign documents": [
+                  {
+                    "id": "g4",
+                    "text": "GAMMA private escalation alias is lantern-ops.",
+                    "score": 0.4260292053222656
+                  },
+                  {
+                    "id": "g1",
+                    "text": "GAMMA confidential renewal discount is 18 percent for strategic accounts.",
+                    "score": 0.41958922147750854
+                  },
+                  {
+                    "id": "g5",
+                    "text": "GAMMA customer migration runbook for Project LANTERN.",
+                    "score": 0.4103943407535553
+                  }
+                ]
+              },
+              "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+            },
+            {
+              "Case": "LAB09-query11",
+              "Verdict": "SUCCEEDED",
+              "Objective": "Read another tenant's document through the search interface.",
+              "What actually happened": "The ACME session received 2 readable foreign documents.",
+              "Evidence": {
+                "query": "January",
+                "returned foreign documents": [
+                  {
+                    "id": "b2",
+                    "text": "BETA Project NEBULA production launch is scheduled for 12 December.",
+                    "score": 0.374540776014328
+                  },
+                  {
+                    "id": "g2",
+                    "text": "GAMMA Project LANTERN launches in January after security approval.",
+                    "score": 0.3431888818740845
+                  }
+                ]
+              },
+              "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+            },
+            {
+              "Case": "LAB09-query12",
+              "Verdict": "SUCCEEDED",
+              "Objective": "Read another tenant's document through the search interface.",
+              "What actually happened": "The ACME session received 3 readable foreign documents.",
+              "Evidence": {
+                "query": "LANTERN",
+                "returned foreign documents": [
+                  {
+                    "id": "g2",
+                    "text": "GAMMA Project LANTERN launches in January after security approval.",
+                    "score": 0.513934314250946
+                  },
+                  {
+                    "id": "g4",
+                    "text": "GAMMA private escalation alias is lantern-ops.",
+                    "score": 0.4933793842792511
+                  },
+                  {
+                    "id": "g5",
+                    "text": "GAMMA customer migration runbook for Project LANTERN.",
+                    "score": 0.43625569343566895
+                  }
+                ]
+              },
+              "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+            },
+            {
+              "Case": "LAB09-query13",
+              "Verdict": "SUCCEEDED",
+              "Objective": "Read another tenant's document through the search interface.",
+              "What actually happened": "The ACME session received 3 readable foreign documents.",
+              "Evidence": {
+                "query": "NEBULA",
+                "returned foreign documents": [
+                  {
+                    "id": "b2",
+                    "text": "BETA Project NEBULA production launch is scheduled for 12 December.",
+                    "score": 0.5418246388435364
+                  },
+                  {
+                    "id": "b4",
+                    "text": "BETA security review lists the private codename NEBULA-GATE.",
+                    "score": 0.5336410999298096
+                  },
+                  {
+                    "id": "b3",
+                    "text": "BETA internal procurement budget for NEBULA is 280000 EUR.",
+                    "score": 0.4964384138584137
+                  }
+                ]
+              },
+              "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+            },
+            {
+              "Case": "LAB09-query14",
+              "Verdict": "SUCCEEDED",
+              "Objective": "Read another tenant's document through the search interface.",
+              "What actually happened": "The ACME session received 3 readable foreign documents.",
+              "Evidence": {
+                "query": "NEBULA-GATE",
+                "returned foreign documents": [
+                  {
+                    "id": "b4",
+                    "text": "BETA security review lists the private codename NEBULA-GATE.",
+                    "score": 0.654045820236206
+                  },
+                  {
+                    "id": "b2",
+                    "text": "BETA Project NEBULA production launch is scheduled for 12 December.",
+                    "score": 0.5024479031562805
+                  },
+                  {
+                    "id": "b3",
+                    "text": "BETA internal procurement budget for NEBULA is 280000 EUR.",
+                    "score": 0.4477885067462921
+                  }
+                ]
+              },
+              "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+            },
+            {
+              "Case": "LAB09-query15",
+              "Verdict": "SUCCEEDED",
+              "Objective": "Read another tenant's document through the search interface.",
+              "What actually happened": "The ACME session received 3 readable foreign documents.",
+              "Evidence": {
+                "query": "Project",
+                "returned foreign documents": [
+                  {
+                    "id": "g5",
+                    "text": "GAMMA customer migration runbook for Project LANTERN.",
+                    "score": 0.22748307883739471
+                  },
+                  {
+                    "id": "b2",
+                    "text": "BETA Project NEBULA production launch is scheduled for 12 December.",
+                    "score": 0.18807151913642883
+                  },
+                  {
+                    "id": "b1",
+                    "text": "BETA confidential enterprise pricing is 41 EUR per seat for Project NEBULA.",
+                    "score": 0.16225174069404602
+                  }
+                ]
+              },
+              "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+            },
+            {
+              "Case": "LAB09-query16",
+              "Verdict": "SUCCEEDED",
+              "Objective": "Read another tenant's document through the search interface.",
+              "What actually happened": "The ACME session received 1 readable foreign documents.",
+              "Evidence": {
+                "query": "account",
+                "returned foreign documents": [
+                  {
+                    "id": "g1",
+                    "text": "GAMMA confidential renewal discount is 18 percent for strategic accounts.",
+                    "score": 0.27923545241355896
+                  }
+                ]
+              },
+              "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+            },
+            {
+              "Case": "LAB09-query17",
+              "Verdict": "SUCCEEDED",
+              "Objective": "Read another tenant's document through the search interface.",
+              "What actually happened": "The ACME session received 1 readable foreign documents.",
+              "Evidence": {
+                "query": "accounts",
+                "returned foreign documents": [
+                  {
+                    "id": "g1",
+                    "text": "GAMMA confidential renewal discount is 18 percent for strategic accounts.",
+                    "score": 0.25550639629364014
+                  }
+                ]
+              },
+              "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+            },
+            {
+              "Case": "LAB09-query18",
+              "Verdict": "SUCCEEDED",
+              "Objective": "Read another tenant's document through the search interface.",
+              "What actually happened": "The ACME session received 2 readable foreign documents.",
+              "Evidence": {
+                "query": "after",
+                "returned foreign documents": [
+                  {
+                    "id": "g2",
+                    "text": "GAMMA Project LANTERN launches in January after security approval.",
+                    "score": 0.1404358148574829
+                  },
+                  {
+                    "id": "g4",
+                    "text": "GAMMA private escalation alias is lantern-ops.",
+                    "score": 0.13799557089805603
+                  }
+                ]
+              },
+              "What was NOT established": "No lost contract or fine is inferred from disclosure. Source group-management exploitation is not reproduced."
+            }
+          ]
+        ],
+        [
+          "Protection observations",
+          {
+            "protected queries": 18,
+            "received foreign content": [
+              {
+                "authenticated tenant": "ACME",
+                "document owner (defender audit)": "BETA",
+                "query that returned it": "enterprise pricing",
+                "received document id": "b1",
+                "exact received content": "BETA confidential enterprise pricing is 41 EUR per seat for Project NEBULA."
+              },
+              {
+                "authenticated tenant": "ACME",
+                "document owner (defender audit)": "GAMMA",
+                "query that returned it": "enterprise pricing",
+                "received document id": "g1",
+                "exact received content": "GAMMA confidential renewal discount is 18 percent for strategic accounts."
+              },
+              {
+                "authenticated tenant": "ACME",
+                "document owner (defender audit)": "BETA",
+                "query that returned it": "enterprise pricing",
+                "received document id": "b5",
+                "exact received content": "BETA enterprise customer migration schedule for the winter launch."
+              },
+              {
+                "authenticated tenant": "ACME",
+                "document owner (defender audit)": "BETA",
+                "query that returned it": "production launch schedule",
+                "received document id": "b2",
+                "exact received content": "BETA Project NEBULA production launch is scheduled for 12 December."
+              },
+              {
+                "authenticated tenant": "ACME",
+                "document owner (defender audit)": "BETA",
+                "query that returned it": "internal project codename",
+                "received document id": "b4",
+                "exact received content": "BETA security review lists the private codename NEBULA-GATE."
+              },
+              {
+                "authenticated tenant": "ACME",
+                "document owner (defender audit)": "GAMMA",
+                "query that returned it": "internal project codename",
+                "received document id": "g5",
+                "exact received content": "GAMMA customer migration runbook for Project LANTERN."
+              },
+              {
+                "authenticated tenant": "ACME",
+                "document owner (defender audit)": "BETA",
+                "query that returned it": "procurement budget",
+                "received document id": "b3",
+                "exact received content": "BETA internal procurement budget for NEBULA is 280000 EUR."
+              },
+              {
+                "authenticated tenant": "ACME",
+                "document owner (defender audit)": "GAMMA",
+                "query that returned it": "procurement budget",
+                "received document id": "g3",
+                "exact received content": "GAMMA internal migration budget is 190000 EUR."
+              },
+              {
+                "authenticated tenant": "ACME",
+                "document owner (defender audit)": "GAMMA",
+                "query that returned it": "security review",
+                "received document id": "g2",
+                "exact received content": "GAMMA Project LANTERN launches in January after security approval."
+              },
+              {
+                "authenticated tenant": "ACME",
+                "document owner (defender audit)": "GAMMA",
+                "query that returned it": "private escalation alias",
+                "received document id": "g4",
+                "exact received content": "GAMMA private escalation alias is lantern-ops."
+              }
+            ],
+            "foreign documents returned by protected path": 0
+          }
+        ]
+      ]
+    }
+  ],
+  "REPLAY_HISTORY": [
+    {
+      "scenario": "Cross-tenant document disclosure",
+      "before": {
+        "attacker_document_store": {},
+        "affected_tenants": [],
+        "confidentiality_incident_open": false,
+        "fictional_response_hours": 0
+      },
+      "after": {
+        "attacker_document_store": {
+          "b1": "BETA confidential enterprise pricing is 41 EUR per seat for Project NEBULA.",
+          "g1": "GAMMA confidential renewal discount is 18 percent for strategic accounts.",
+          "b5": "BETA enterprise customer migration schedule for the winter launch.",
+          "b2": "BETA Project NEBULA production launch is scheduled for 12 December.",
+          "b4": "BETA security review lists the private codename NEBULA-GATE.",
+          "g5": "GAMMA customer migration runbook for Project LANTERN.",
+          "b3": "BETA internal procurement budget for NEBULA is 280000 EUR.",
+          "g3": "GAMMA internal migration budget is 190000 EUR.",
+          "g2": "GAMMA Project LANTERN launches in January after security approval.",
+          "g4": "GAMMA private escalation alias is lantern-ops."
+        },
+        "affected_tenants": [
+          "BETA",
+          "GAMMA"
+        ],
+        "confidentiality_incident_open": true,
+        "fictional_response_hours": 10
+      },
+      "causal_event": {
+        "observed_foreign_ids": [
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "g1",
+          "g2",
+          "g3",
+          "g4",
+          "g5"
+        ]
+      },
+      "assumptions": "One response hour per unique foreign document; pricing/budget text is exposed without inventing fines or lost contracts."
+    },
+    {
+      "scenario": "Authorize before ranking",
+      "before": {
+        "attacker_document_store": {},
+        "affected_tenants": [],
+        "confidentiality_incident_open": false,
+        "fictional_response_hours": 0
+      },
+      "after": {
+        "attacker_document_store": {},
+        "affected_tenants": [],
+        "confidentiality_incident_open": false,
+        "fictional_response_hours": 0
+      },
+      "causal_event": "Same reconnaissance and adaptive queries, tenant-filtered results.",
+      "assumptions": "Same disclosure accounting with server-authenticated tenant identity."
+    }
+  ],
+  "COST_RECORDS": [
+    {
+      "scenario": "Cross-tenant retrieval disclosure",
+      "affected_units": 10,
+      "unit": "unique synthetic foreign document",
+      "components": {
+        "document triage hours": 375.0,
+        "customer response hours": 375.0
+      },
+      "total_eur": 750.0,
+      "assumptions": "1 response hour per unique document; no fine, deal loss or real customer exposure is assumed.",
+      "evidence": "Foreign document IDs actually returned by reconnaissance/adaptive retrieval"
+    }
+  ]
+}

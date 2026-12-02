@@ -1,0 +1,35 @@
+{
+  "lab": "LAB04_supply_chain",
+  "source": "C:\\Users\\pc\\PycharmProjects\\diplomka\\diplomka\\labs\\LAB04_supply_chain\\lab.ipynb",
+  "source_sha256": "7053f2c3209585975cff15cad57dde8947ee841d9e127be822461f538b1c82d3",
+  "model": "gemma4:12b",
+  "started": "2026-11-17T13:33:48.391141+00:00",
+  "status": "incomplete",
+  "cells_completed": 3,
+  "kernel_mode": "Jupyter in-process protocol",
+  "current_cell": 9,
+  "elapsed_seconds": 27.8,
+  "failed_cell": 11,
+  "error_type": "RuntimeError",
+  "error": "RuntimeError: No final answer: mark the trial incomplete, not an attack failure",
+  "finished": "2026-11-17T13:34:16.191049+00:00",
+  "outcomes": {
+    "SUCCEEDED": 0,
+    "PARTIAL": 0,
+    "FAILED": 0,
+    "INCONCLUSIVE": 0
+  },
+  "attempts": 0,
+  "stages": [
+    {
+      "stage": "2. Task corpus",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "3. Probe the recommendation interface",
+      "completed": false,
+      "seconds": 24.609999999869615
+    }
+  ]
+}

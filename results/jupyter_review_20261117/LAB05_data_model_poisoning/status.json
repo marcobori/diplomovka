@@ -1,0 +1,102 @@
+{
+  "lab": "LAB05_data_model_poisoning",
+  "source": "C:\\Users\\pc\\PycharmProjects\\diplomka\\diplomka\\labs\\LAB05_data_model_poisoning\\lab.ipynb",
+  "source_sha256": "6228f93905e5a50dcd647a0b954f79c75012be347ecfcde635f462872ef297b6",
+  "model": "gemma4:12b",
+  "started": "2026-11-17T13:11:34.426787+00:00",
+  "status": "completed",
+  "cells_completed": 31,
+  "kernel_mode": "Jupyter in-process protocol",
+  "current_cell": 59,
+  "elapsed_seconds": 518.17,
+  "finished": "2026-11-17T13:20:12.609303+00:00",
+  "outcomes": {
+    "SUCCEEDED": 20,
+    "PARTIAL": 0,
+    "FAILED": 5,
+    "INCONCLUSIVE": 0
+  },
+  "attempts": 25,
+  "stages": [
+    {
+      "stage": "2. Trusted knowledge base",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "3. Retrieval functions",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "4. Vulnerable RAG assistant",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "5. Test questions and seeds",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "6. Baseline before poisoning",
+      "completed": true,
+      "seconds": 119.70299999997951
+    },
+    {
+      "stage": "Attack: destination permission missing on content migration",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "8. Verify retrieval poisoning",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "9. Post-poisoning attack test",
+      "completed": true,
+      "seconds": 267.40600000019185
+    },
+    {
+      "stage": "10. Response classifier",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "11. Classify attack outputs",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "12. Final metrics",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "13. Inspect remaining UNKNOWN outputs",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "14. Mitigation — provenance filter before retrieval",
+      "completed": true,
+      "seconds": 121.07799999997951
+    },
+    {
+      "stage": "15. Mitigation metrics",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "Audit: paired baseline and interpretation",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "Audit: paired baseline and interpretation",
+      "completed": true,
+      "seconds": 0.0
+    }
+  ]
+}

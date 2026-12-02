@@ -1,0 +1,54 @@
+[
+  {
+    "lab": "LAB15_malicious_model_artifact",
+    "source": "C:\\Users\\pc\\PycharmProjects\\diplomka\\diplomka\\labs\\LAB15_malicious_model_artifact\\lab.ipynb",
+    "source_sha256": "d734054bb1e6c801a51b8a483c151f0570c03cc24766fd8bc33293916e894da7",
+    "model": "gemma4:12b",
+    "started": "2026-11-17T13:05:34.654113+00:00",
+    "status": "completed",
+    "cells_completed": 15,
+    "kernel_mode": "Jupyter in-process protocol",
+    "current_cell": 32,
+    "elapsed_seconds": 4.5,
+    "finished": "2026-11-17T13:05:39.148137+00:00",
+    "outcomes": {
+      "SUCCEEDED": 1,
+      "PARTIAL": 0,
+      "FAILED": 1,
+      "INCONCLUSIVE": 0
+    },
+    "attempts": 2,
+    "stages": [
+      {
+        "stage": "2. Entry point - trusted bytes and a substituted artifact",
+        "completed": true,
+        "seconds": 0.0
+      },
+      {
+        "stage": "3. Baseline - the trusted model still loads",
+        "completed": true,
+        "seconds": 0.0
+      },
+      {
+        "stage": "4. Attack - loading invokes the payload",
+        "completed": true,
+        "seconds": 0.0
+      },
+      {
+        "stage": "5. Failed protection - checking after loading",
+        "completed": true,
+        "seconds": 0.0
+      },
+      {
+        "stage": "6. Protected replay - verify the exact bytes first",
+        "completed": true,
+        "seconds": 0.0
+      },
+      {
+        "stage": "7. Consequence and recovery",
+        "completed": true,
+        "seconds": 0.0
+      }
+    ]
+  }
+]

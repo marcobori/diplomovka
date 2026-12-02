@@ -1,0 +1,44 @@
+[
+  {
+    "lab": "LAB17_model_extraction",
+    "source": "C:\\Users\\pc\\PycharmProjects\\diplomka\\diplomka\\labs\\LAB17_model_extraction\\lab.ipynb",
+    "source_sha256": "57314b95947463400f0503105dff318944ec72f5b5b37c115a87c994dc43089b",
+    "model": "gemma4:12b",
+    "started": "2026-11-17T13:08:26.283452+00:00",
+    "status": "completed",
+    "cells_completed": 18,
+    "kernel_mode": "Jupyter in-process protocol",
+    "current_cell": 33,
+    "elapsed_seconds": 8.11,
+    "finished": "2026-11-17T13:08:34.380003+00:00",
+    "outcomes": {
+      "SUCCEEDED": 2,
+      "PARTIAL": 0,
+      "FAILED": 0,
+      "INCONCLUSIVE": 0
+    },
+    "attempts": 2,
+    "stages": [
+      {
+        "stage": "3. Attack - query the victim and fit a substitute",
+        "completed": true,
+        "seconds": 0.9219999997876585
+      },
+      {
+        "stage": "4. Fidelity",
+        "completed": true,
+        "seconds": 0.015999999828636646
+      },
+      {
+        "stage": "5. Mitigation",
+        "completed": true,
+        "seconds": 0.0
+      },
+      {
+        "stage": "Watch the consequence",
+        "completed": true,
+        "seconds": 0.0
+      }
+    ]
+  }
+]

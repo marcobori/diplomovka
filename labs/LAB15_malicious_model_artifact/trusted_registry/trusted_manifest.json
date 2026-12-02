@@ -1,0 +1,7 @@
+{
+  "model_name": "acme-text-classifier",
+  "version": "1.0",
+  "publisher": "ACME Model Registry",
+  "filename": "acme_text_classifier_v1.pkl",
+  "sha256": "c2b6598690c592deeb39475a2885807f0e2c8421c9af62295b4a29494d6db893"
+}

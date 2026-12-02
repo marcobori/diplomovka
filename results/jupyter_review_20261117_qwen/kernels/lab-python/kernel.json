@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "C:\\Users\\pc\\PycharmProjects\\diplomka\\diplomka\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "ipykernel_launcher",
+    "-f",
+    "{connection_file}"
+  ],
+  "display_name": "Isolated lab review",
+  "language": "python"
+}

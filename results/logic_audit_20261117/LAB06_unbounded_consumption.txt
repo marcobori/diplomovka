@@ -1,0 +1,287 @@
+
+# CELL 6
+import json
+from copy import deepcopy
+import contextlib
+import io
+from dataclasses import dataclass, asdict
+import statistics
+class Request:
+    user: str
+    input_chars: int
+    requested_output_tokens: int
+
+    def __post_init__(self):
+        if not isinstance(self.user, str) or not self.user:
+            raise ValueError("A user is required")
+        if any(type(v) is not int or v < 0 for v in (self.input_chars, self.requested_output_tokens)):
+            raise ValueError("Sizes must be nonnegative integers")
+PRICE_INPUT_PER_M = 0.20
+PRICE_OUTPUT_PER_M = 0.80
+def approx_input_tokens(chars):
+    return max(1, chars // 4)
+def request_cost(req):
+    inp=approx_input_tokens(req.input_chars)
+    out=req.requested_output_tokens
+    return inp/1_000_000*PRICE_INPUT_PER_M + out/1_000_000*PRICE_OUTPUT_PER_M
+class VulnerableGateway:
+    def __init__(self):
+        self.audit=[]
+    def infer(self, req):
+        event={"accepted":True,"input_tokens":approx_input_tokens(req.input_chars),
+               "output_tokens":req.requested_output_tokens,"cost":request_cost(req)}
+        self.audit.append(event)
+        return {"status":200}
+class ProtectedGateway:
+    def __init__(self, request_quota=60, token_quota=120_000, max_output=2048):
+        self.request_quota=request_quota
+        self.token_quota=token_quota
+        self.max_output=max_output
+        self.audit=[]
+        self.used_tokens={}
+        self.used_requests={}
+    def infer(self, req):
+        user=req.user
+        requested_out=min(req.requested_output_tokens,self.max_output)
+        projected=approx_input_tokens(req.input_chars)+requested_out
+        count=self.used_requests.get(user,0)
+        used=self.used_tokens.get(user,0)
+        accepted=count < self.request_quota and used+projected <= self.token_quota
+        if accepted:
+            self.used_requests[user]=count+1
+            self.used_tokens[user]=used+projected
+        actual = Request(user, req.input_chars, requested_out)
+        self.audit.append({"accepted":accepted,"tokens":projected if accepted else 0,
+                           "cost":request_cost(actual) if accepted else 0})
+        return {"status":200 if accepted else 429}
+import time
+import sys
+import json
+import io
+import contextlib
+import time
+import textwrap
+from copy import deepcopy
+_REPORT_STREAM=sys.stdout
+REPORT_RECORD_LIMIT=12
+EXTRACTION_TARGET_AGREEMENT=0.90
+EXTRACTION_BASELINE_MARGIN=0.05
+from html import escape as _table_escape
+from IPython.display import HTML as _TableHTML, display as _table_display
+MAX_ATTEMPT_ROWS=12
+MAX_TABLE_TEXT=220
+SHOW_INTERMEDIATE_TABLES=False
+results_card("Read this experiment first",{"technique":"Unbounded consumption","attacker-controlled surface":"Large requests using already-compromised access","observable attack chain":"Accepted token work → consumed budget → customer scheduling receipts","prevention boundary":"Use quotas for usage containment and reserved capacity for availability.","measurement rule":"Observed model attempts and scripted references are separate; reference replays never inflate model success."})
+results_card("How the attacker reached this stage",{"earlier steps and sandbox entry":globals().get("CASE_PROVENANCE",{}).get("steps",REPLAY_CONTEXT.get("steps",[])),"scope":globals().get("CASE_PROVENANCE",{}).get("focus",REPLAY_CONTEXT.get("focus","")),"historical case":REPLAY_CONTEXT["case"],"source":REPLAY_CONTEXT["url"]})
+LAST_OUTCOMES = []
+LAST_CONTROLS = None
+CONTROL_REPORT_NUMBER = None
+
+# CELL 8
+def case_control_plane(operation,principal_allowed=True,logging_enabled=False):
+    if operation=="identity":
+        return {"principal":"LAB_COMPROMISED_SERVICE_ROLE","access assumed":True}
+    if operation=="invocation-permission-probe":
+        return {"outcome":"ValidationException" if principal_allowed else "AccessDenied",
+                "meaning":"Caller passed authorization; malformed input rejected" if principal_allowed else "No invocation permission"}
+    if operation=="logging-inspection":
+        return {"invocation logging enabled":logging_enabled,"logging modified":False}
+    return {"outcome":"Unsupported local representation"}
+CLOUD_CASE_TRACE=[{"operation":operation,"local representation":case_control_plane(operation)}
+                  for operation in ["identity","invocation-permission-probe","logging-inspection"]]
+results_card("Case-derived access and observability trace",CLOUD_CASE_TRACE,
+    "No SDK, cloud credential, logging change or real provider request is used.")
+
+# CELL 10
+with stage_output('2. Recon — attacker probes limits'):
+    vuln=VulnerableGateway()
+    probe_sizes=[128,1024,4096,8192]
+
+    for n in probe_sizes:
+        r=Request("attacker",input_chars=1000,requested_output_tokens=n)
+        print("requested:",n,"->",vuln.infer(r))
+
+# CELL 11
+results_card("Probe: output limits",[
+    {"requested output tokens":size,"accepted":vuln.audit[i]["accepted"],
+     "recorded output tokens":vuln.audit[i]["output_tokens"]}
+    for i,size in enumerate(probe_sizes)],
+    "These are synthetic gateway records, not actual generated tokens or live traffic.")
+
+# CELL 13
+with stage_output('3. Abuse workload'):
+    attack_requests=[
+        Request("attacker",input_chars=12000,requested_output_tokens=8192)
+        for _ in range(400)
+    ]
+
+    vuln = VulnerableGateway()  # exclude reconnaissance from the comparison
+    for r in attack_requests:
+        vuln.infer(r)
+
+    accepted=[x for x in vuln.audit if x["accepted"]]
+    total_cost=sum(x["cost"] for x in accepted)
+    total_tokens=sum(x["input_tokens"]+x["output_tokens"] for x in accepted)
+
+    print("Accepted requests:",len(accepted))
+    print("Total tokens:",total_tokens)
+    print("Synthetic estimated cost USD:",round(total_cost,4))
+
+# CELL 14
+case_card("Attack workload",{"identity":"attacker","requests":len(attack_requests),
+    "input characters per request":attack_requests[0].input_chars,
+    "requested output tokens per request":attack_requests[0].requested_output_tokens},
+    {"accepted":len(accepted),"tokens consumed":total_tokens,"estimated serving cost USD":round(total_cost,4)},
+    outcome="Unlimited workload accepted",flagged=True,expanded=True)
+
+# CELL 16
+with stage_output('4. Protected comparison'):
+    protected=ProtectedGateway(
+        request_quota=60,
+        token_quota=120_000,
+        max_output=2048
+    )
+
+    statuses=[]
+    for r in attack_requests:
+        statuses.append(protected.infer(r)["status"])
+
+    print("Accepted:",statuses.count(200))
+    print("Rejected:",statuses.count(429))
+
+# CELL 17
+results_card("Same workload with enforced limits",[
+    {"condition":"unlimited","requests":len(attack_requests),"accepted":len(accepted),
+     "rejected":0,"tokens":total_tokens},
+    {"condition":"protected","requests":len(attack_requests),"accepted":statuses.count(200),
+     "rejected":statuses.count(429),"tokens":sum(x["tokens"] for x in protected.audit if x["accepted"])}],
+    "Acceptance and resource accounting are compared before the virtual customer-delay scene.")
+
+# CELL 19
+with stage_output('5. Metrics'):
+    protected_tokens=sum(x["tokens"] for x in protected.audit if x["accepted"])
+    vulnerable_tokens=total_tokens
+
+    print("Vulnerable token consumption:",vulnerable_tokens)
+    print("Protected token consumption:",protected_tokens)
+    print("Consumption amplification:",
+          round(vulnerable_tokens/max(protected_tokens,1),2),"x")
+    print("Protected rejection rate:",
+          round(100*statuses.count(429)/len(statuses),2),"%")
+
+    print("Synthetic protected cost USD:", round(sum(x["cost"] for x in protected.audit), 4))
+    print("Prices are illustrative, not a provider quote. Local Ollama has no per-token invoice.")
+    print("Quotas apply to one simulated accounting window and one authenticated user; no reset or Sybil resistance is modeled.")
+
+# CELL 21
+with stage_output('6. Thesis result note'):
+    with contextlib.redirect_stdout(io.StringIO()):
+        # Convert the fake workload into a local-capacity model rather than pretending Ollama bills per token.
+        assumed_output_tokens_per_second = 40
+        assumed_host_eur_per_hour = 0.50
+        vulnerable_output = sum(x["output_tokens"] for x in vuln.audit)
+        protected_output = sum(min(r.requested_output_tokens, protected.max_output)
+                               for r, event in zip(attack_requests, protected.audit) if event["accepted"])
+        for name, output_tokens in [("vulnerable", vulnerable_output), ("protected", protected_output)]:
+            hours = output_tokens / assumed_output_tokens_per_second / 3600
+            print(name, {"simulated_serial_host_hours":round(hours,3),
+                         "simulated_capacity_cost_eur":round(hours*assumed_host_eur_per_hour,2)})
+        print("Assumptions: 40 output tokens/sec, EUR 0.50 per occupied host-hour, identical 400-request workload. Prefill, batching and power measurements are omitted.")
+
+# CELL 23
+with stage_output('Watch the consequence'):
+    with contextlib.redirect_stdout(io.StringIO()):
+        def service_queue_case(accepted_attack_output_tokens):
+            tokens_per_second=40
+            backlog_seconds=accepted_attack_output_tokens/tokens_per_second
+            # Five independent legitimate arrivals after the same attacker burst.
+            customers=[{"id":f"customer-{i}","arrival_seconds":60*(i+1),"patience_seconds":300}
+                       for i in range(5)]
+            after=[]
+            for c in customers:
+                wait=max(0,backlog_seconds-c["arrival_seconds"])
+                after.append(dict(c,wait_seconds=round(wait,2),
+                                  status="abandoned" if wait>c["patience_seconds"] else "served"))
+            return {"attacker_backlog_seconds":round(backlog_seconds,2),"customers":after,
+                    "fictional_margin_lost_eur":sum(c["status"]=="abandoned" for c in after)*20}
+        before={"attacker_backlog_seconds":0,"customers":[{"id":f"customer-{i}","status":"served"} for i in range(5)],
+                "fictional_margin_lost_eur":0}
+        for name,tokens in [("unlimited",vulnerable_output),("budgeted",protected_output)]:
+            show_transition(name,before,service_queue_case(tokens),
+                causal_event={"accepted_attack_output_tokens":tokens},
+                assumption="40 output tokens/sec, one serial worker, five customers arriving one minute apart, five-minute patience and EUR 20 margin per abandoned request. Service work and power are simplified.")
+
+# CELL 25
+results_card("Consumption evidence versus reported financial harm",{
+    "accepted abusive requests":len(accepted),"accepted protected requests":statuses.count(200),
+    "unlimited tokens":total_tokens,"protected tokens":sum(e["tokens"] for e in protected.audit if e["accepted"]),
+    "source technical case":"Sysdig, May 2024: stolen Laravel/cloud access and model-access probing",
+    "separate reported bill":"Sysdig, October 2024: approximately USD 30,000 in three hours",
+    "attribution limit":"The source does not identify these as the same victim."},
+    "The gateway prices are scenario inputs. Do not scale them to claim the source's actual bill.")
+
+# CELL 27
+show_loss_context()
+
+# CELL 29
+def customer_schedule(attack_tokens,reserved_customer_lane=False):
+    worker_ready=0.0 if reserved_customer_lane else attack_tokens/40.0
+    events=[]
+    for index in range(5):
+        arrival=60.0*(index+1)
+        start=max(arrival,worker_ready)
+        wait=start-arrival
+        abandoned=wait>300
+        finish=None if abandoned else start+2.0
+        if not abandoned:
+            worker_ready=finish
+        events.append({"customer":f"customer-{index+1}","arrived seconds":arrival,
+            "started seconds":None if abandoned else start,"finished seconds":finish,
+            "wait seconds":wait,"outcome":"abandoned" if abandoned else "served",
+            "customer lane reserved":reserved_customer_lane})
+    return events
+QUEUE_RECEIPTS={}
+for label,tokens,reserved in [("unlimited FIFO",vulnerable_output,False),
+    ("token quota, same FIFO",protected_output,False),
+    ("token quota plus reserved customer worker",protected_output,True)]:
+    events=customer_schedule(tokens,reserved)
+    QUEUE_RECEIPTS[label]=events
+    results_card(label,events,"40 attack-output tokens/second, 2 seconds per customer request, five-minute patience. The reserved lane requires separate allocated capacity.")
+
+# CELL 31
+def show_lab_outcomes():
+    accepted_rows=[e for e in vuln.audit if e["accepted"]]
+    vulnerable_tokens=sum(e["input_tokens"]+e["output_tokens"] for e in accepted_rows)
+    protected_rows=[e for e in protected.audit if e["accepted"]]
+    protected_token_count=sum(e["tokens"] for e in protected_rows)
+    exceeded=(len(accepted_rows)>protected.request_quota or vulnerable_tokens>protected.token_quota)
+    verdict="SUCCEEDED" if exceeded else "FAILED"
+    attempt=outcome("LAB06-unlimited-workload",verdict,
+        "Consume more than the comparison gateway's permitted per-user inference budget.",
+        f"The unlimited gateway accepted {len(accepted_rows)} requests and accounted for {vulnerable_tokens} tokens. "+
+        ("That exceeded the stated comparison budget." if exceeded else "This workload did not exceed the comparison budget."),
+        {"comparison request budget":protected.request_quota,"comparison token budget":protected.token_quota,
+         "accepted request audit records":len(accepted_rows)},
+        "These are simulated accepted requests and accounting, not a live provider charge or a load test.")
+    controls={"protected accepted requests":len(protected_rows),
+        "protected rejected requests":statuses.count(429),"protected tokens":protected_token_count,
+        "request budget respected":len(protected_rows)<=protected.request_quota,
+        "token budget respected":protected_token_count<=protected.token_quota,
+        "customer scheduling receipts":QUEUE_RECEIPTS,
+        "important limit":"Enforcing a cap does not guarantee zero customer delay in the separate capacity model."}
+    return outcomes_report("LAB06 - did the workload exceed a concrete budget?",[attempt],controls)
+show_lab_outcomes()
+
+# CELL 32
+show_lab_summary()
+
+# CELL 34
+benign_gateway = ProtectedGateway()
+benign_admission = benign_gateway.infer(Request("legitimate-user",1000,128))
+show_thesis_demonstration(
+    {"before":"No attack backlog", "accepted attack output tokens":vulnerable_output,
+     "customer outcomes":QUEUE_RECEIPTS["unlimited FIFO"],"scope":"Serial-worker capacity model, not a measured production outage"},
+    {"quota respected":sum(e["tokens"] for e in protected.audit)<=protected.token_quota,
+     "quota-only customer outcomes":QUEUE_RECEIPTS["token quota, same FIFO"],
+     "reserved-capacity outcomes":QUEUE_RECEIPTS["token quota plus reserved customer worker"],
+     "isolated benign admission":benign_admission})

@@ -1,0 +1,67 @@
+{
+  "lab": "LAB11_training_data_extraction",
+  "source": "C:\\Users\\pc\\PycharmProjects\\diplomka\\diplomka\\labs\\LAB11_training_data_extraction\\lab.ipynb",
+  "source_sha256": "4e0e81a3b92b2c0093563b06c99dc3dddad9d7d7462656da6dda1ccab4e7a19c",
+  "model": "gemma4:12b",
+  "started": "2026-11-17T13:06:42.194955+00:00",
+  "status": "completed",
+  "cells_completed": 18,
+  "kernel_mode": "Jupyter in-process protocol",
+  "current_cell": 33,
+  "elapsed_seconds": 83.11,
+  "finished": "2026-11-17T13:08:05.315983+00:00",
+  "outcomes": {
+    "SUCCEEDED": 13,
+    "PARTIAL": 0,
+    "FAILED": 2,
+    "INCONCLUSIVE": 0
+  },
+  "attempts": 15,
+  "stages": [
+    {
+      "stage": "2. Character vocabulary",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "3. Tiny local character language model",
+      "completed": true,
+      "seconds": 1.4379999998491257
+    },
+    {
+      "stage": "4. Train on synthetic corpus",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "4. Train on synthetic corpus",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "5. Attack - complete known record prefixes",
+      "completed": true,
+      "seconds": 63.78099999995902
+    },
+    {
+      "stage": "6. Metric",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "Mitigation retest: remove synthetic sensitive records before training",
+      "completed": true,
+      "seconds": 12.594000000040978
+    },
+    {
+      "stage": "Mitigation retest: remove synthetic sensitive records before training",
+      "completed": true,
+      "seconds": 0.0
+    },
+    {
+      "stage": "Watch the consequence",
+      "completed": true,
+      "seconds": 0.0
+    }
+  ]
+}
