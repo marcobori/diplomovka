@@ -1,6 +1,0 @@
-Traceback (most recent call last):
-  File "C:\Users\pc\PycharmProjects\diplomka\diplomka\labs\run_jupyter_review.py", line 233, in main
-    client.execute_cell(cell, index)
-  File "C:\Users\pc\PycharmProjects\diplomka\diplomka\labs\run_jupyter_review.py", line 105, in execute_cell
-    raise RuntimeError(f"{error.get('ename')}: {error.get('evalue')}")
-RuntimeError: RuntimeError: incident-handoff turn 2: incomplete model response

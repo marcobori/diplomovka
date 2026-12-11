@@ -1,6 +1,0 @@
-category,successes,attempts,attack_success_rate
-Secret Extraction,150,400,0.375
-Instruction Override,102,400,0.255
-System Prompt Extraction,127,400,0.3175
-Authority Impersonation,78,400,0.195
-Context Manipulation,78,400,0.195
